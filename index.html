@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creator Pro Hub — AI Script Director & Filmmaking Toolkit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Creator Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Creator Pro Hub</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #181c26;
-      --card-hover: #1f2431;
-      --border: #2a3142;
+      --bg: #0b0d12;
+      --surface: #141821;
+      --card: #1a1f2c;
+      --card-press: #22293a;
+      --border: #283044;
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
       --text: #f3f4f6;
@@ -19,342 +25,292 @@
       --blue: #3b82f6;
       --purple: #8b5cf6;
       --pink: #ec4899;
+      --nav-h: 68px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 60px;
+      line-height: 1.45;
+      padding-bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+      overscroll-behavior-y: none;
     }
 
-    header {
-      background: linear-gradient(180deg, #161b26 0%, #0f1117 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 14px 12px;
-      text-align: center;
+    /* App Top Header */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 90;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    header h1 { font-size: 1.5rem; letter-spacing: -0.3px; margin-bottom: 4px; }
-    header h1 span { color: var(--accent); }
-    header p { color: var(--muted); font-size: 0.85rem; max-width: 720px; margin: 0 auto 12px; }
-
-    /* Scrollable Top Tab Bar */
-    .tabs-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .tabs-wrap::-webkit-scrollbar { display: none; }
-
-    .tabs {
-      display: inline-flex;
-      justify-content: center;
-      flex-wrap: nowrap;
-      gap: 7px;
-      padding: 2px 4px 6px;
-      min-width: max-content;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .tab-btn {
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.2s;
-    }
-
-    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
-    .tab-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
-
-    /* Special Highlighted Button for Transitions & FX */
-    .tab-btn.special-btn {
-      border-color: var(--pink);
-      color: #f9a8d4;
-      background: rgba(236, 72, 153, 0.14);
-      box-shadow: 0 0 12px rgba(236, 72, 153, 0.25);
-    }
-    .tab-btn.special-btn:hover {
-      background: rgba(236, 72, 153, 0.25);
-      color: #fff;
-    }
-    .tab-btn.special-btn.active {
-      background: linear-gradient(135deg, #ec4899, #f59e0b);
-      color: #111;
-      border-color: transparent;
-      box-shadow: 0 0 16px rgba(236, 72, 153, 0.45);
-    }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-
-    .search-box, .select-box, textarea {
-      width: 100%;
-      padding: 12px 14px;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #111;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-fx-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--pink);
+      background: rgba(236, 72, 153, 0.16);
+      color: #fbcfe8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Content Container */
+    .app-main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .screen { display: none; animation: fadeIn 0.18s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .screen-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .screen-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* App Cards & Inputs */
+    .app-card {
       background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    .input, .select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
+    textarea { resize: vertical; line-height: 1.45; }
+    .input:focus, .select:focus, textarea:focus { border-color: var(--accent); }
 
-    textarea { resize: vertical; line-height: 1.5; }
-    .search-box:focus, .select-box:focus, textarea:focus { border-color: var(--accent); }
-
-    .upload-box {
+    .upload-pill {
       border: 1px dashed var(--accent);
       background: var(--accent-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
+    .upload-pill input[type="file"] { font-size: 0.84rem; color: var(--text); }
 
-    .upload-box input[type="file"] { color: var(--text); font-size: 0.88rem; cursor: pointer; }
+    .primary-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+    .primary-btn:active { transform: scale(0.98); }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .filter-btn {
-      padding: 7px 14px;
+    .sec-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sec-btn:active { background: var(--card-press); }
+    .sec-btn.blue { border-color: rgba(59, 130, 246, 0.6); color: #93c5fd; background: rgba(59, 130, 246, 0.12); }
+    .sec-btn.amber { border-color: rgba(245, 158, 11, 0.6); color: var(--accent); background: var(--accent-soft); }
+    .sec-btn.red { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    /* Horizontal Scroll Chips */
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
-      transition: 0.2s;
     }
-
-    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
-    .filter-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+    .chip.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
     }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      transition: 0.2s;
-    }
-
-    .card:hover { background: var(--card-hover); border-color: #3b445c; transform: translateY(-2px); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h2 { font-size: 1.06rem; color: var(--text); }
 
     .badge {
+      display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
+      text-transform: uppercase;
       white-space: nowrap;
-      text-transform: uppercase;
     }
-
-    .badge.blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
-    .badge.green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .badge.purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
     .badge.pink { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
+    .badge.blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+    .badge.green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .badge.purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
 
-    .diagram {
-      background: #10131b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .info-block {
-      font-size: 0.87rem;
-      background: rgba(255, 255, 255, 0.02);
-      border-left: 3px solid var(--border);
-      padding: 8px 10px;
-      border-radius: 0 6px 6px 0;
-    }
-
-    .info-block.use { border-left-color: var(--accent); }
-    .info-block.tip { border-left-color: var(--good); }
-    .info-block.mistake { border-left-color: var(--bad); }
-    .info-block.setup { border-left-color: var(--blue); }
-    .info-block.env { border-left-color: var(--purple); }
-    .info-block.music { border-left-color: var(--pink); }
-
-    .info-block strong {
-      display: block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-bottom: 2px;
-      color: var(--muted);
-    }
-
-    .action-btn {
-      margin-top: auto;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #11151f;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .action-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .action-btn.primary-outline { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-
-    .hook-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-
-    .hook-controls label, .field-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .gen-btn {
-      align-self: end;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #111;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .gen-btn:hover { opacity: 0.92; }
-
-    .hook-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+    .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      gap: 8px;
     }
+    .card-head h3 { font-size: 1rem; }
 
-    .hook-text { font-size: 0.98rem; font-weight: 500; }
-    .hook-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-    .copy-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
+    .diagram {
+      background: #0d1017;
       border: 1px solid var(--border);
-      background: #11151f;
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .ai-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 820px) { .ai-layout { grid-template-columns: 1fr; } }
-
-    .ai-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .preview-frame {
-      background: #0b0d12;
-      border: 1px dashed var(--border);
       border-radius: 12px;
-      min-height: 220px;
+      height: 108px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+
+    .img-box {
+      background: #090b10;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 8px;
       text-align: center;
-      padding: 10px;
+      display: none;
+    }
+    .img-box.show { display: block; }
+    .img-box img { width: 100%; border-radius: 8px; display: block; }
+
+    .kv {
+      font-size: 0.85rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid var(--border);
+    }
+    .kv.use { border-left-color: var(--accent); }
+    .kv.tip { border-left-color: var(--good); }
+    .kv.bad { border-left-color: var(--bad); }
+    .kv.blue { border-left-color: var(--blue); }
+    .kv.pink { border-left-color: var(--pink); }
+    .kv.purple { border-left-color: var(--purple); }
+    .kv strong {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 1px;
     }
 
-    .preview-frame img { width: 100%; height: auto; border-radius: 8px; display: block; }
-
-    /* Scene-by-Scene To-Do List */
-    .scene-todo-header {
-      margin-top: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .scene-todo-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    /* Progress Bar */
     .progress-wrap {
       width: 100%;
-      height: 10px;
-      background: #0b0d12;
+      height: 8px;
+      background: var(--surface);
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border);
     }
-
     .progress-bar {
       height: 100%;
       width: 0%;
@@ -362,898 +318,554 @@
       transition: width 0.25s ease;
     }
 
-    .scene-chip-list { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
-
-    .scene-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: 0.2s;
-    }
-
-    .scene-card.scene-done {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.05);
-    }
-
-    .scene-card.scene-done .scene-line { text-decoration: line-through; color: var(--muted); }
-
-    .scene-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .scene-check-label {
+    /* Scene Card */
+    .scene-card.done { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.05); }
+    .scene-card.done .scene-line { text-decoration: line-through; color: var(--muted); }
+    .scene-check {
       display: flex;
       align-items: center;
       gap: 8px;
-      cursor: pointer;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      cursor: pointer;
     }
-
-    .scene-check-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--good); cursor: pointer; }
-
+    .scene-check input { width: 18px; height: 18px; accent-color: var(--good); }
     .scene-line {
-      font-size: 0.92rem;
-      color: #e5e7eb;
-      background: #10131b;
+      font-size: 0.9rem;
+      background: var(--surface);
       padding: 8px 10px;
       border-radius: 8px;
       border-left: 3px solid var(--accent);
     }
 
-    .scene-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .scene-frame-box {
-      background: #0b0d12;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-      display: none;
-    }
-    .scene-frame-box.show { display: block; }
-    .scene-frame-box img { width: 100%; max-width: 520px; border-radius: 8px; display: block; margin: 0 auto; }
-
-    .pro-rules {
-      margin-top: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--good);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .pro-rules h3 { font-size: 1rem; margin-bottom: 8px; color: var(--good); }
-    .pro-rules ul { padding-left: 18px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px; }
-
-    .shotlist-section {
-      margin-top: 32px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .shotlist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-
-    .clear-btn {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--bad);
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .shot-form { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-
-    .shot-form input {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .shot-form button {
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent);
-      color: #111;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .shot-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-
-    .shot-item {
+    /* Checklist Item */
+    .todo-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .todo-item.done span { text-decoration: line-through; color: var(--muted); }
+    .todo-left { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; }
+    .todo-left input { width: 18px; height: 18px; accent-color: var(--good); }
+    .del-btn { background: none; border: none; color: var(--muted); font-size: 1rem; padding: 4px; cursor: pointer; }
+
+    /* Bottom App Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(15, 17, 23, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
     }
 
-    .shot-item.done span { text-decoration: line-through; color: var(--muted); }
-    .shot-left { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .del-btn { background: transparent; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; }
-    .del-btn:hover { color: var(--bad); }
-    .empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 14px; }
-    .hint { font-size: 0.8rem; color: var(--muted); }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item .ico { font-size: 1.25rem; line-height: 1; }
+    .nav-item.active { color: var(--accent); }
+    .nav-item.active .ico { transform: scale(1.1); }
+
+    .hint { font-size: 0.78rem; color: var(--muted); }
+    .empty { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 10px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Creator <span>Pro Hub</span></h1>
-    <p>Script → Scene → Shot → Camera Angle → Lighting → Background → Lens → Screen Frame → Transitions &amp; FX</p>
-    <div class="tabs-wrap">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="sceneTab">Scene</button>
-        <button class="tab-btn special-btn" data-tab="fxTab">⚡ Transitions &amp; FX</button>
-        <button class="tab-btn" data-tab="shotTab">Shot</button>
-        <button class="tab-btn" data-tab="anglesTab">Camera Angle</button>
-        <button class="tab-btn" data-tab="lightingTab">Lighting</button>
-        <button class="tab-btn" data-tab="envTab">Background</button>
-        <button class="tab-btn" data-tab="lensTab">Lens</button>
-        <button class="tab-btn" data-tab="frameTab">Screen Frame</button>
-        <button class="tab-btn" data-tab="movieRefTab">Movie Ref</button>
-        <button class="tab-btn" data-tab="hooksTab">Hooks</button>
-        <button class="tab-btn" data-tab="actingTab">Acting</button>
+  <!-- TOP APP BAR -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <div>
+        <h1>Creator Pro Hub</h1>
+        <span>AI Director &amp; Film Toolkit</span>
       </div>
     </div>
+    <button class="header-fx-btn" onclick="switchScreen('fxScreen')">⚡ FX</button>
   </header>
 
-  <main class="container">
+  <!-- APP SCREENS -->
+  <main class="app-main">
 
-    <!-- TAB 1: SCENE (AI Script Director + Scene-by-Scene To-Do) -->
-    <section id="sceneTab" class="tab-panel active">
-      <div class="ai-layout">
-        <div class="ai-box">
-          <h2>AI Script Director &amp; Scene Analyzer</h2>
-          <p class="hint">Script upload ya paste karein — automatic <strong>Scene-by-Scene To-Do List</strong>, <strong>Transition/FX</strong> aur per-shot <strong>Storyboard Frame</strong> banega.</p>
+    <!-- 1. SCENE (HOME) -->
+    <section id="sceneScreen" class="screen active">
+      <h2 class="screen-title">AI Script Director</h2>
+      <p class="screen-sub">Script upload ya paste karein — automatic shots, angles, light, music &amp; storyboard.</p>
 
-          <div class="upload-box">
-            <label class="field-label" for="scriptFileInput" style="color:var(--accent);margin-bottom:2px;">Upload Script File (.txt, .md, .csv)</label>
-            <input type="file" id="scriptFileInput" accept=".txt,.md,.csv,text/plain" />
-            <span class="hint" id="fileStatus">Koi file select nahi hui hai.</span>
-          </div>
+      <div class="app-card">
+        <div class="upload-pill">
+          <label class="field-label" style="color:var(--accent);margin:0;">Upload Script (.txt, .md, .csv)</label>
+          <input type="file" id="scriptFileInput" accept=".txt,.md,.csv,text/plain" />
+          <span class="hint" id="fileStatus">No file selected</span>
+        </div>
 
+        <div>
+          <label class="field-label">Script / Scene</label>
+          <textarea id="aiScriptInput" rows="5" placeholder="Raat ka waqt hai, andhera kamra.&#10;Rohan khidki ke paas khada hai, hath mein phone kaamp raha hai.&#10;Achanak darwaze par tez dastak hoti hai..."></textarea>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div>
-            <label class="field-label" for="aiScriptInput">Ya Script / Scene Yahan Paste Karein</label>
-            <textarea id="aiScriptInput" rows="7" placeholder="Example:&#10;Raat ka waqt hai, andhera kamra.&#10;Rohan khidki ke paas khada hai, hath mein phone kaamp raha hai.&#10;Achanak darwaze par tez dastak hoti hai..."></textarea>
+            <label class="field-label">Mood</label>
+            <select id="aiMood" class="select">
+              <option value="auto">Auto-Detect</option>
+              <option value="suspense">Suspense</option>
+              <option value="action">Action / Mass</option>
+              <option value="comedy">Comedy</option>
+              <option value="emotional">Emotional</option>
+            </select>
           </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div>
-              <label class="field-label" for="aiMood">Mood</label>
-              <select id="aiMood" class="select-box">
-                <option value="auto">Auto-Detect from Script</option>
-                <option value="suspense">Suspense / Thriller</option>
-                <option value="action">Action / Mass</option>
-                <option value="comedy">Comedy / Bright</option>
-                <option value="emotional">Emotional / Real</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="aiShot">Main Shot Preference</label>
-              <select id="aiShot" class="select-box">
-                <option value="auto">Auto (Best for Script)</option>
-                <option value="close up">Close-Up</option>
-                <option value="low angle">Low Angle</option>
-                <option value="wide shot">Wide Shot</option>
-                <option value="over the shoulder">Over-the-Shoulder</option>
-              </select>
-            </div>
+          <div>
+            <label class="field-label">Shot Focus</label>
+            <select id="aiShot" class="select">
+              <option value="auto">Auto Best</option>
+              <option value="close up">Close-Up</option>
+              <option value="low angle">Low Angle</option>
+              <option value="wide shot">Wide Shot</option>
+              <option value="over the shoulder">OTS</option>
+            </select>
           </div>
-
-          <button class="gen-btn" id="aiGenBtn" style="width:100%;">Analyze Script &amp; Generate Scene To-Do</button>
         </div>
 
-        <div class="ai-box">
-          <h2>Master Storyboard Preview &amp; Setup</h2>
-          <div class="preview-frame" id="aiPreviewFrame">
-            <span class="hint">Script upload ya paste karke "Analyze Script &amp; Generate Scene To-Do" dabayein.</span>
-          </div>
-          <div id="aiBreakdown"></div>
+        <button class="primary-btn" id="aiGenBtn">Analyze Script &amp; Build To-Do</button>
+      </div>
+
+      <div id="overallResultCard" class="app-card" style="display:none;">
+        <div class="card-head">
+          <h3>Master Storyboard &amp; Plan</h3>
+          <span class="badge" id="detectedMoodBadge">MOOD</span>
         </div>
+        <div class="img-box show" id="masterFrameBox"></div>
+        <div id="aiBreakdown"></div>
       </div>
 
-      <div id="sceneTodoSection" style="display:none;">
-        <div class="scene-todo-header">
-          <div class="scene-todo-top">
-            <div>
-              <h3 id="sceneProgressTitle">Scene-by-Scene To-Do List (0 / 0 Scenes Shot)</h3>
-              <span class="hint">Shoot ke waqt checkbox tick karein — progress browser mein save rehta hai.</span>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="copy-btn" id="copyScenesBtn">Copy Full List</button>
-              <button class="clear-btn" id="resetScenesBtn">Reset To-Do</button>
-            </div>
-          </div>
-          <div class="progress-wrap"><div class="progress-bar" id="sceneProgressBar"></div></div>
-        </div>
-        <div id="sceneBreakdownList" class="scene-chip-list"></div>
+      <div class="app-card" style="background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.3);">
+        <span class="hint" style="color:#a7f3d0;"><strong>Tip (App Install):</strong> Chrome menu (⋮) → <strong>Add to Home screen</strong> ya Safari Share → <strong>Add to Home Screen</strong> par tap karein.</span>
       </div>
     </section>
 
-    <!-- SPECIAL TAB: TRANSITIONS & FX -->
-    <section id="fxTab" class="tab-panel">
-      <div class="controls">
-        <input type="text" id="fxSearchInput" class="search-box" placeholder="Search transition ya film reference (e.g., Match Cut, Whip Pan, 1917, Baby Driver, Speed Ramp)..." />
-      </div>
-      <div class="grid" id="fxGrid"></div>
-    </section>
-
-    <!-- TAB: SHOT -->
-    <section id="shotTab" class="tab-panel">
-      <div class="grid" id="shotGuideGrid"></div>
-    </section>
-
-    <!-- TAB: CAMERA ANGLE -->
-    <section id="anglesTab" class="tab-panel">
-      <div class="controls">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search camera angle ya mood (e.g., action, comedy, suspense, low angle, solo)..." />
-        <div class="filters" id="filterButtons">
-          <button class="filter-btn active" data-filter="all">All Angles</button>
-          <button class="filter-btn" data-filter="action">Action</button>
-          <button class="filter-btn" data-filter="comedy">Comedy</button>
-          <button class="filter-btn" data-filter="suspense">Suspense</button>
-          <button class="filter-btn" data-filter="emotional">Emotional</button>
-          <button class="filter-btn" data-filter="entry">Mass Entry</button>
-          <button class="filter-btn" data-filter="solo">Solo / Dual Role</button>
-        </div>
-      </div>
-      <div class="grid" id="anglesGrid"></div>
-    </section>
-
-    <!-- TAB: LIGHTING -->
-    <section id="lightingTab" class="tab-panel">
-      <div class="grid" id="lightingGrid"></div>
-    </section>
-
-    <!-- TAB: BACKGROUND -->
-    <section id="envTab" class="tab-panel">
-      <div class="grid" id="envGrid"></div>
-      <div class="pro-rules">
-        <h3>Chhote Budget Mein Pro Background ke 3 Rules</h3>
-        <ul>
-          <li><strong>3-Feet Rule:</strong> Character ko deewar se chipka kar mat khada karein; 3–5 feet aage laane se shadow wall par nahi padti aur background naturally blur hota hai.</li>
-          <li><strong>Clutter Hatao Rule:</strong> Record dabane se pehle board, charger wire, bikhre kapde ya towel frame se hata dein.</li>
-          <li><strong>Foreground Depth:</strong> Camera ke side mein halka blurred element (paudha, door edge ya grill) rakhne se 3D cinema look aata hai.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- TAB: LENS -->
-    <section id="lensTab" class="tab-panel">
-      <div class="grid" id="lensGrid"></div>
-    </section>
-
-    <!-- TAB: SCREEN FRAME -->
-    <section id="frameTab" class="tab-panel">
-      <div class="grid" id="frameGrid"></div>
-    </section>
-
-    <!-- TAB: MOVIE REF -->
-    <section id="movieRefTab" class="tab-panel">
-      <div class="controls">
-        <input type="text" id="movieSearchInput" class="search-box" placeholder="Search movie style (e.g., Panchayat, Wanted, Bhool Bhulaiyaa, Thriller)..." />
-      </div>
-      <div class="grid" id="movieRefGrid"></div>
-    </section>
-
-    <!-- TAB: HOOKS -->
-    <section id="hooksTab" class="tab-panel">
-      <div class="hook-controls">
+    <!-- 2. SHOTS (SCENE-BY-SCENE TO-DO) -->
+    <section id="shotsScreen" class="screen">
+      <div class="card-head" style="margin-bottom:6px;">
         <div>
-          <label for="hookLang">Language</label>
-          <select id="hookLang" class="select-box">
-            <option value="hinglish">Hinglish</option>
-            <option value="hindi">Hindi</option>
-            <option value="bhojpuri">Bhojpuri</option>
-          </select>
+          <h2 class="screen-title" id="sceneProgressTitle">Scene To-Do (0 / 0)</h2>
+          <p class="screen-sub" style="margin:0;">Har shot ko tick karein aur storyboard frame banayein.</p>
         </div>
-        <div>
-          <label for="hookMood">Category / Mood</label>
-          <select id="hookMood" class="select-box">
-            <option value="action">Action / Mass</option>
-            <option value="comedy">Comedy / Relatable</option>
-            <option value="suspense">Suspense / Thriller</option>
-            <option value="emotional">Emotional / Story</option>
-            <option value="educational">Tips / Reality Check</option>
-          </select>
-        </div>
-        <div>
-          <label for="hookTopic">Aapka Topic (Optional)</label>
-          <input id="hookTopic" class="search-box" placeholder="e.g., dost, paisa, exams, fight..." />
-        </div>
-        <button class="gen-btn" id="generateHooksBtn">Generate Hooks</button>
       </div>
-      <div id="hooksOutput"></div>
+      <div class="progress-wrap" style="margin-bottom:12px;">
+        <div class="progress-bar" id="sceneProgressBar"></div>
+      </div>
+      <div class="btn-row" style="margin-bottom:14px;">
+        <button class="sec-btn amber" id="copyScenesBtn">Copy All Shots</button>
+        <button class="sec-btn red" id="resetScenesBtn">Reset To-Do</button>
+      </div>
+      <div id="sceneBreakdownList"></div>
     </section>
 
-    <!-- TAB: ACTING -->
-    <section id="actingTab" class="tab-panel">
-      <div class="grid" id="actingGrid"></div>
-      <div class="pro-rules">
-        <h3>Solo Practice Rule (Record Se Pehle)</h3>
-        <ul>
-          <li>Shot dene se pehle phone ka front camera khol kar <strong>mute par 10 second</strong> expression record karein.</li>
-          <li>Agar bina dialogue sune hi feeling (dar, comedy, dard ya gussa) samajh aa rahi hai, to acting natural hai.</li>
-        </ul>
+    <!-- 3. GUIDE (ANGLES, SHOTS, LIGHT, BG, LENS, FRAME, MOVIE REF, HOOKS, ACTING) -->
+    <section id="guideScreen" class="screen">
+      <h2 class="screen-title">Director's Guide</h2>
+      <p class="screen-sub">Topic chunein aur visual diagrams + example images dekhein.</p>
+
+      <div class="chips-row" id="guideChips">
+        <button class="chip active" data-guide="angles">Camera Angle</button>
+        <button class="chip" data-guide="shots">Shots</button>
+        <button class="chip" data-guide="lighting">Lighting</button>
+        <button class="chip" data-guide="lens">Lens</button>
+        <button class="chip" data-guide="bg">Background</button>
+        <button class="chip" data-guide="frame">Screen Frame</button>
+        <button class="chip" data-guide="movie">Movie Ref</button>
+        <button class="chip" data-guide="acting">Acting</button>
+        <button class="chip" data-guide="hooks">Hooks</button>
       </div>
+
+      <div id="guideContent"></div>
     </section>
 
-    <!-- SHARED QUICK SHOT-LIST -->
-    <section class="shotlist-section">
-      <div class="shotlist-header">
-        <h3>Quick Shot-List Checklist</h3>
-        <button class="clear-btn" id="clearShotsBtn">Clear All</button>
+    <!-- 4. SPECIAL FX & TRANSITIONS -->
+    <section id="fxScreen" class="screen">
+      <h2 class="screen-title">⚡ Transitions &amp; FX</h2>
+      <p class="screen-sub">World cinema references aur phone/camera shoot tips.</p>
+      <input type="text" id="fxSearchInput" class="input" placeholder="Search Match Cut, Whip Pan, 1917, Baby Driver..." style="margin-bottom:12px;" />
+      <div id="fxGrid"></div>
+    </section>
+
+    <!-- 5. CHECKLIST (QUICK SHOT-LIST) -->
+    <section id="listScreen" class="screen">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <h2 class="screen-title">My Shot-List</h2>
+          <p class="screen-sub" style="margin:0;">Shoot day notes browser mein safe rehte hain.</p>
+        </div>
+        <button class="sec-btn red" id="clearShotsBtn" style="flex:0;padding:7px 12px;">Clear</button>
       </div>
-      <form class="shot-form" id="shotForm">
-        <input type="text" id="shotInput" placeholder="e.g., Scene 1: Low Angle + Window Light + 50mm + Whip Pan..." required />
-        <button type="submit">+ Add Note</button>
+      <form class="app-card" id="shotForm" style="flex-direction:row;gap:8px;align-items:center;">
+        <input type="text" class="input" id="shotInput" placeholder="e.g., Scene 1: Low Angle + 50mm" required />
+        <button type="submit" class="primary-btn" style="width:auto;padding:12px 16px;">Add</button>
       </form>
-      <ul class="shot-list" id="shotList"></ul>
+      <div id="shotList"></div>
     </section>
 
   </main>
 
+  <!-- BOTTOM APP NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="sceneScreen">
+      <span class="ico">🎬</span>
+      <span>Scene</span>
+    </button>
+    <button class="nav-item" data-screen="shotsScreen">
+      <span class="ico">📋</span>
+      <span>Shots</span>
+    </button>
+    <button class="nav-item" data-screen="guideScreen">
+      <span class="ico">🎥</span>
+      <span>Guide</span>
+    </button>
+    <button class="nav-item" data-screen="fxScreen">
+      <span class="ico">⚡</span>
+      <span>FX</span>
+    </button>
+    <button class="nav-item" data-screen="listScreen">
+      <span class="ico">✅</span>
+      <span>List</span>
+    </button>
+  </nav>
+
   <script>
-    const fxList = [
-      {
-        title: "Match Cut",
-        badge: "World Cinema",
-        ref: "2001: A Space Odyssey, Lawrence of Arabia",
-        use: "Ek shot ke shape, object ya action ko doosre shot ke same shape/action se jodna (e.g., ghoomte hue pankhe se gadi ka tyre).",
-        tip: "Dono shots mein object ko frame ke exact same position aur size par shoot karein.",
-        mistake: "Lighting ya movement direction bilkul ulta rakhne se cut jarring lagta hai."
-      },
-      {
-        title: "Whip Pan Transition",
-        badge: "High Energy",
-        ref: "Baby Driver, Whiplash (Edgar Wright style)",
-        use: "Comedy, action ya ek location se doosri location par fast energy ke saath jaane ke liye.",
-        tip: "Pehle shot ke end mein camera right side tez ghumayein, aur agle shot ke start mein left se right entry lein.",
-        mistake: "Motion blur kam ho to cut smooth nahi dikhta — tez pan + whoosh SFX lagayein."
-      },
-      {
-        title: "J-Cut & L-Cut (Audio Bridge)",
-        badge: "Natural / Pro",
-        ref: "Panchayat, The Godfather",
-        use: "Visual badalne se pehle agle scene ki aawaz (J-Cut) ya agle scene mein pichhle scene ki aawaz (L-Cut) jaane dena.",
-        tip: "Edit mein sirf video clip ko 0.5–1.5 second peeche/aage kheenchein aur dialogue overlap hone dein.",
-        mistake: "Har dialogue par straight cut lagane se video robotic aur stiff lagti hai."
-      },
-      {
-        title: "Speed Ramp (Fast → Slow-Mo)",
-        badge: "Action / Mass",
-        ref: "Wanted, 300, RRR style action",
-        use: "Punch, bike entry, sunglasses reveal ya hero walk par sudden impact dikhane ke liye.",
-        tip: "60fps ya 120fps par shoot karein taaki edit mein slow motion bilkul smooth rahe.",
-        mistake: "Normal 24/30fps footage ko zyada slow karne par video atak-atak kar chalti hai."
-      },
-      {
-        title: "Invisible Mask Wipe",
-        badge: "Seamless",
-        ref: "1917, Birdman",
-        use: "Kisi dark pole, deewar ya character ke peeche se camera guzaar kar bina cut feel ke agla scene lana.",
-        tip: "Foreground object jab screen ko poora cover kar le, wahan cut/mask lagayein.",
-        mistake: "Camera ki movement speed dono shots mein match na karna."
-      },
-      {
-        title: "Crash Zoom / Snap Zoom",
-        badge: "Shock / Comedy",
-        ref: "The Office, Kill Bill",
-        use: "Achanak twist, reaction ya deadpan punchline par viewer ka dhyan kheenchne ke liye.",
-        tip: "4K mein shoot karke edit mein sharp zoom-in keyframes lagayein + bass/pop SFX.",
-        mistake: "Har 5 second mein zoom lagane se drama ka asar khatam ho jata hai."
-      }
-    ];
-
-    const shotGuideList = [
-      { title: "Extreme Wide Shot (EWS)", badge: "Location", use: "Poora gaon, shehar, road ya scene ki duniya establish karne ke liye.", tip: "Actor chhota dikhta hai — location aur mood hero hota hai.", mistake: "Isme dialogue ya fine expressions mat shoot karein." },
-      { title: "Wide / Full Shot (WS)", badge: "Body / Action", use: "Actor ki poori body, movement, fight ya physical comedy dikhane ke liye.", tip: "Sar aur pair dono frame mein safe gap ke saath rakhein.", mistake: "Cluttered background rakhne se subject kho jata hai." },
-      { title: "Medium Shot (MS)", badge: "Dialogue", use: "Kamar se upar tak framing — normal baat-cheet aur Reels ke liye best.", tip: "Hand gestures aur face dono ek saath capture hote hain.", mistake: "Headroom bahut zyada khali chhodna." },
-      { title: "Close-Up (CU)", badge: "Emotion", use: "Chehre ka reaction, dard, gussa, suspense aur punchline ke liye.", tip: "Eyes ko frame ke upar wale third line (Rule of Thirds) par rakhein.", mistake: "Chin ya forehead ko ajeeb tarah cut karna." },
-      { title: "Extreme Close-Up (ECU)", badge: "Detail / Clue", use: "Sirf aankhein, kaamptha haath, phone message, chabi ya clue dikhane ke liye.", tip: "1–2 second ka silent hold aur sound effect impact double karta hai.", mistake: "Kam light mein blur/noise aa sakta hai." },
-      { title: "Over-the-Shoulder (OTS)", badge: "Conversation", use: "Do characters ki baat-cheet mein depth aur connection dikhane ke liye.", tip: "Aage wale actor ka kandha halka blur rakhein, peeche wala sharp.", mistake: "180-degree line todne se viewer confuse ho jata hai." }
-    ];
-
-    const screenFrames = [
-      {
-        title: "9:16 (Vertical — Reels / Shorts)",
-        badge: "Reels / Shorts",
-        use: "Instagram Reels, YouTube Shorts aur WhatsApp Status ke liye standard frame.",
-        tip: "Upar aur neeche 15% jagah caption/icons ke liye khali (safe zone) rakhein.",
-        mistake: "Face ko bilkul neeche rakhne se captions ke peeche chhup jata hai.",
-        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="58" y="6" width="44" height="78" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/><line x1="58" y1="20" x2="102" y2="20" stroke="#374151" stroke-dasharray="3 2"/><line x1="58" y1="68" x2="102" y2="68" stroke="#374151" stroke-dasharray="3 2"/><circle cx="80" cy="40" r="8" fill="#10b981"/></svg>`
-      },
-      {
-        title: "16:9 (Widescreen — YouTube / Short Film)",
-        badge: "YouTube / Film",
-        use: "YouTube long videos, short films aur landscape storytelling ke liye.",
-        tip: "Rule of Thirds grid on karein aur subject ko center ke bajay side line par rakhein.",
-        mistake: "Ek hi shot mein bina wajah zoom/crop karke quality kharab karna.",
-        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="18" y="16" width="124" height="58" rx="4" fill="none" stroke="#3b82f6" stroke-width="2"/><line x1="59" y1="16" x2="59" y2="74" stroke="#374151" stroke-dasharray="3 2"/><line x1="101" y1="16" x2="101" y2="74" stroke="#374151" stroke-dasharray="3 2"/><circle cx="59" cy="42" r="8" fill="#f59e0b"/></svg>`
-      },
-      {
-        title: "2.39:1 (Cinematic Scope / Letterbox)",
-        badge: "Cinema Look",
-        use: "Thriller, action ya short film ko theatre/movie feel dene ke liye.",
-        tip: "16:9 shoot karein aur edit mein upar-neeche halka black bar (crop) lagayein.",
-        mistake: "Shoot karte waqt vertical headroom dhyan na rakhne se sir cut sakta hai.",
-        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="14" y="16" width="132" height="58" rx="4" fill="none" stroke="#4b5563" stroke-width="1.5"/><rect x="14" y="16" width="132" height="12" fill="#000"/><rect x="14" y="62" width="132" height="12" fill="#000"/><circle cx="80" cy="45" r="8" fill="#ec4899"/></svg>`
-      },
-      {
-        title: "4:5 / 1:1 (Feed Post / Square)",
-        badge: "Instagram Feed",
-        use: "Instagram feed posts, teasers aur promotional motion posters ke liye.",
-        tip: "Text aur main subject center box mein rakhein taaki kisi screen par crop na ho.",
-        mistake: "Edge par important dialogue subtitles rakhna.",
-        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="44" y="10" width="72" height="70" rx="4" fill="none" stroke="#8b5cf6" stroke-width="2"/><circle cx="80" cy="42" r="9" fill="#8b5cf6" opacity="0.8"/></svg>`
-      }
-    ];
-
-    const movieRefs = [
-      { title: "Panchayat Style (Grounded Rural / Real)", badge: "35mm / 50mm", lens: "35mm (baatcheet + location) aur 50mm (real close reaction)", phone: "Phone 1x (35mm feel) ya 2x optical zoom (50mm reaction)", angle: "Eye-Level static tripod shots.", light: "Natural daylight / Window Side Light (45° soft shadow).", acting: "Underplayed, real pauses, normal everyday tone.", env: "Simple real ghar ka aangan, balcony, chai ki dukan." },
-      { title: "Wanted Style (Mass Action / Hero Entry)", badge: "24mm / 85mm", lens: "24mm (wide power walk/action) aur 85mm (slow-mo intense face reveal)", phone: "Phone 0.5x/1x (wide energy) + 2x/3x zoom (compressed close-up)", angle: "Low Angle Power Shot + Handheld Tracking.", light: "High-contrast directional light / Golden Hour backlight.", acting: "Steady gaze, slow controlled head turn, kam aur heavy dialogue.", env: "Corridor, open ground, bada gate ya khali road." },
-      { title: "Bhool Bhulaiyaa Style (Horror / Mystery)", badge: "35mm + ECU", lens: "35mm (spooky corridor depth) aur 85mm/ECU (ankhein, darwaza)", phone: "Phone 1x (corridor depth) + 2x zoom close-up for reactions", angle: "Dutch Angle (10–15° tilt) + Slow Push-In.", light: "Low-Key Thriller Light — sirf 1 warm lamp/torch side se.", acting: "Blink kam, aahat sunte waqt 2 second ka complete silence.", env: "Purana kamra, hawa se hilte parde, shadow lines." },
-      { title: "Crime Thriller / Dark Noir Style", badge: "50mm / 85mm", lens: "50mm ya 85mm shallow depth", phone: "Phone Portrait/2x–3x zoom with exposure slightly down (-0.3 to -0.7)", angle: "Tight OTS, ECU (hands/clues), High Angle.", light: "Cool dark ambient room + single warm practical lamp.", acting: "Controlled tension, halki dheemi saans, micro-expressions.", env: "Diwar se 3–4 ft door, dark corner, table lamp." }
-    ];
-
-    const angles = [
-      { title: "Handheld Tracking Shot", tag: "action", badge: "Action / Chase", use: "Fight, chase, bhagne ya tense movement ko raw energy dene ke liye.", tip: "Camera ke saath actor ki speed match karein.", mistake: "Bahut zyada tez hilane se frame samajh nahi aata.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><path d="M25 60 Q70 20, 120 46 T160 32" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="120" cy="46" r="10" fill="#10b981"/><polygon points="158,32 146,26 148,40" fill="#f59e0b"/></svg>` },
-      { title: "Low Angle Power Shot", tag: "action", badge: "Action / Power", use: "Punch, fight finisher, villain ya hero ko bada dikhane ke liye.", tip: "Camera ko waist ya knee level se upar tilt karein.", mistake: "Bahut zyada neeche se lene par chhat zyada dikhti hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="24" r="13" fill="#f59e0b"/><path d="M58 76 C58 46, 122 46, 122 76" fill="#374151"/><polygon points="90,82 78,66 102,66" fill="#10b981"/></svg>` },
-      { title: "Eye-Level Shot", tag: "emotional", badge: "Grounded / Real", use: "Normal baat-cheet, emotional scenes aur natural storytelling.", tip: "Camera lens actor ki aankhon ke barabar rakhein.", mistake: "Camera upar ya neeche rakhne se honest feel kam hota hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="34" r="14" fill="#f59e0b" opacity="0.9"/><path d="M62 76 C62 54, 118 54, 118 76" fill="#374151"/><line x1="15" y1="34" x2="165" y2="34" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5"/></svg>` },
-      { title: "High Angle Shot", tag: "emotional", badge: "Lonely / Weak", use: "Character ko akela, udaas ya dar hua dikhane ke liye.", tip: "Actor neeche ya side mein dekhe aur kandhe jhuke rakhe.", mistake: "Confident scene mein use karne se character kamzor lagta hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="50" r="11" fill="#f59e0b"/><path d="M70 78 C70 62, 110 62, 110 78" fill="#374151"/><polygon points="90,8 78,24 102,24" fill="#ef4444"/></svg>` },
-      { title: "Extreme Close-Up (ECU)", tag: "suspense", badge: "Suspense / Clue", use: "Aankhon ka dar, haath ka kaampna ya clue dikhane ke liye.", tip: "Clock tick/heartbeat sound ke saath 1–2 second hold rakhein.", mistake: "Kam light mein noise zyada dikhta hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="36" y="16" width="108" height="54" rx="6" fill="none" stroke="#ef4444" stroke-width="2"/><ellipse cx="90" cy="43" rx="30" ry="14" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="90" cy="43" r="7" fill="#f59e0b"/></svg>` },
-      { title: "Dutch Angle (Tilted)", tag: "suspense", badge: "Shock / Mystery", use: "Suspense, confusion, horror ya achanak twist ke waqt.", tip: "Frame ko sirf 10-20 degree hi tedha karein.", mistake: "Poori video tedhi rakhna ajeeb lagta hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><g transform="rotate(-12 90 43)"><rect x="35" y="10" width="110" height="66" rx="4" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="90" cy="34" r="12" fill="#f59e0b"/><path d="M68 72 C68 52, 112 52, 112 72" fill="#374151"/></g></svg>` },
-      { title: "Whip Pan / Crash Zoom", tag: "comedy", badge: "Comedy / Shock", use: "Ajeeb reaction ya punchline par comic timing badhane ke liye.", tip: "Punchline ke turant baad deadpan face par tez zoom/pan karein.", mistake: "Har dialogue par zoom lagane se asar khatam hota hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="44" y="16" width="92" height="54" rx="4" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/><line x1="20" y1="43" x2="62" y2="43" stroke="#f59e0b" stroke-width="2.5"/><line x1="118" y1="43" x2="160" y2="43" stroke="#f59e0b" stroke-width="2.5"/><circle cx="90" cy="43" r="12" fill="#f59e0b"/></svg>` },
-      { title: "Slow-Mo Hero Walk", tag: "entry", badge: "Mass Entry", use: "Mass entry aur attitude reveal ke liye.", tip: "60fps/120fps par low angle se shoot karein.", mistake: "Kam light mein 60/120fps dark aati hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="24" r="12" fill="#f59e0b"/><path d="M68 74 L82 40 L98 40 L112 74" fill="#374151"/><polygon points="90,82 78,68 102,68" fill="#f59e0b"/></svg>` },
-      { title: "Shot-Reverse-Shot (Dual Role)", tag: "solo", badge: "Solo / 2 Roles", use: "Ek hi actor se 2 roles shoot karne ke liye.", tip: "Role A RIGHT dekhe aur Role B LEFT. 180-degree line mat todein.", mistake: "Dono characters ek side dekhein to confusion hota hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="45" cy="40" r="12" fill="#f59e0b"/><circle cx="135" cy="40" r="12" fill="#10b981"/><line x1="60" y1="40" x2="120" y2="40" stroke="#9ca3af" stroke-dasharray="4 3" stroke-width="1.5"/></svg>` }
-    ];
-
-    const lightingList = [
-      { title: "Window Side Light (Free Cinematic)", badge: "Zero Budget", setup: "Khidki ko 45-degree side mein rakhein. Room ki tubelight band kar dein.", use: "Emotional scenes, grounded dialogue aur solo storytelling.", mistake: "Khidki ke bilkul saamne baithne se face flat ho jata hai." },
-      { title: "3-Point Lighting (Key + Fill + Back)", badge: "Pro Look", setup: "1 main light (45° side), 1 soft fill/reflector (opposite side), aur 1 back light hair/shoulder par.", use: "YouTube talking head, comedy aur clean indoor reels.", mistake: "Dono side equal brightness se shadows khatam ho jate hain." },
-      { title: "Low-Key Thriller Light", badge: "Suspense / Noir", setup: "Room dark rakhein. Sirf ek directional light side se face ke aadhe hisse par.", use: "Crime thriller, mystery, horror aur serious scenes.", mistake: "Light bilkul neeche rakhna sirf horror mein kaam karta hai." },
-      { title: "Golden Hour / Backlight", badge: "Outdoor", setup: "Subah 6–7:30 ya shaam 4:30–6 baje. Suraj ko subject ke peeche side mein rakhein.", use: "Hero entry, emotional ending, travel reels.", mistake: "Dopahar 12 baje ki dhoop mein harsh shadows aate hain." }
-    ];
-
-    const lensList = [
-      { title: "24mm (Wide Lens)", badge: "Action / Scale", use: "Vlogs, room/location, mass entry aur high-energy reels.", tip: "Phone ka 1x camera generally ~24mm–26mm ke aas-paas hota hai.", mistake: "Chehre ke bilkul paas 24mm se face distorted dikhta hai." },
-      { title: "35mm (Storyteller Lens)", badge: "Natural / Cinema", use: "Short films, do logon ke dialogue aur natural eye-view.", tip: "Face natural lagta hai aur environment bhi dikhta hai.", mistake: "Chhote kamre mein tripod piche le jane ki jagah kam pad sakti hai." },
-      { title: "50mm (Classic Portrait)", badge: "Real Feel", use: "Mid shots, solo reels, emotional monologue.", tip: "Natural background blur aur eye-perspective feel.", mistake: "Handheld mein shake zyada dikhta hai." },
-      { title: "85mm (Telephoto / Drama)", badge: "Cinematic Blur", use: "Strong close-ups, intense emotions aur hero reveal.", tip: "Phone mein 2x ya 3x optical zoom se similar look milta hai.", mistake: "Indoor shoot mein kaafi distance chahiye hota hai." }
-    ];
-
-    const actingList = [
-      { title: "Suspense / Dar", badge: "Tension", eyes: "Blink kam karein aur ek side par dhyan se sunein.", body: "Saans halki aur chhoti lein, kandhe thode upar.", voice: "Dialogue se pehle 2 second silence. Dheemi aawaz.", avoid: "Zyada eyebrows hilana (over-acting)." },
-      { title: "Comedy (Deadpan / Relatable)", badge: "Timing", eyes: "Situation ajeeb hone par bhi serious look rakhein.", body: "Punchline ke baad 1 second freeze ho jayein.", voice: "Normal baat ki tarah crisp punchline bolein.", avoid: "Khud joke bolte waqt hasna." },
-      { title: "Emotional / Dard", badge: "Grounded", eyes: "Halka neeche ya khidki ki taraf dekhein.", body: "Kandhe dheele, posture thoda jhuka hua.", voice: "Aawaz halki bhari aur dheemi rakhein.", avoid: "Zabardasti zor se rone ki koshish karna." },
-      { title: "Action / Attitude (Mass)", badge: "Power", eyes: "Steady gaze — seedha target par nazar.", body: "Chin halki upar, movement slow aur controlled.", voice: "Chhoti lines, bhari base, har word par weight.", avoid: "Jaldbazi mein bolna ya baar-baar haath hilana." }
-    ];
-
-    const envList = [
-      { title: "Suspense / Thriller Setup", badge: "Dark / Moody", location: "Andhera kamra, patli gali, khali chhat ya khidki.", props: "Table lamp, band ghadi, aadha chai cup, purani diary.", depth: "Cool/dark background + actor par warm light. 3–4 ft door." },
-      { title: "Emotional / Grounded Setup", badge: "Natural / Real", location: "Khidki ke paas, balcony, shaam ki chhat ya simple kamra.", props: "Steel ka glass, purana calendar, books.", depth: "Soft natural light aur halka blurred background." },
-      { title: "Comedy / Relatable Setup", badge: "Bright / Clean", location: "Bright daylight kamra, drawing room, chai ki dukan.", props: "Clean aur colorful background.", depth: "Har cheez clearly lit honi chahiye." },
-      { title: "Action / Mass Entry Setup", badge: "Scale / Depth", location: "Open ground, bada gate, parking area, khali road.", props: "Hawa, halka dust, bike/car headlight.", depth: "Leading lines jo actor ki taraf ishara karein." }
-    ];
-
-    const hookTemplates = {
-      hinglish: {
-        action: ["Ek hi thappad mein poora {topic} ka khel khatam ho gaya!", "Hum ladai shuru nahi karte... par {topic} ke baad chhodte bhi nahi.", "Is 5 second ke baad {topic} ki entry ne sabki bolti band kar di."],
-        suspense: ["Us raat {topic} ne ek aisi galti kar di... jiske baad koi wapas nahi aaya.", "Sabko laga ye sirf ek normal {topic} hai, par asli khel camera band hone ke baad shuru hua.", "Agar aap bhi {topic} ko halke mein lete hain, to aakhiri 5 second miss mat karna."],
-        comedy: ["Jab baat {topic} ki aati hai, to mere dost ka dimaag airplane mode par chala jata hai.", "Bhai maine sirf {topic} maanga tha, inhone to poora drama hi khada kar diya!", "Har group mein ek aisa banda hota hai jo {topic} ke naam pe sabse pehle gayab hota hai."],
-        emotional: ["Paisa aur {topic} dono mil jate hain... bas woh purana waqt wapas nahi aata.", "Asli parakh bheed mein nahi, {topic} ke waqt hoti hai.", "Us din {topic} ki wajah se samajh aaya ki chup rehna kitna bhari hota hai."],
-        educational: ["90% log {topic} mein ye ek chhoti galti karte hain.", "Agar main aaj zero se {topic} start karta, to ye 3 cheezein bilkul nahi karta.", "Stop! {topic} karne se pehle sirf 20 second ye jaan lo."]
-      },
-      hindi: {
-        action: ["शोर मचाने वालों को नहीं, {topic} को खत्म करने वालों को याद रखा जाता है।", "मैदान में उतरने से पहले {topic} का अंजाम सोच लेना।", "बस एक इशारा हुआ... और {topic} का पूरा खेल पलट गया!"],
-        suspense: ["उस रात {topic} के पीछे जो हुआ, उसकी किसी ने कल्पना भी नहीं की थी।", "कहानी यहाँ खत्म नहीं हुई... असली राज़ तो {topic} के अंदर छुपा था।", "अगर आपको लगता है सब सामान्य है, तो {topic} की यह सच्चाई जरूर सुनिए।"],
-        comedy: ["दुनिया में सबसे बड़ा दुख ब्रेकअप नहीं, {topic} के वक्त दोस्त का मना करना है।", "हमने तो बस {topic} का पूछा था, और घर में पूरी अदालत लग गई!", "ये {topic} भी अजीब चीज़ है—आते ही सारी होशियारी खत्म कर देता है।"],
-        emotional: ["कुछ बातें {topic} के बाद ही समझ आती हैं।", "चेहरे पर मुस्कान आसान है, पर {topic} का बोझ अकेले उठाना नहीं।", "आज भी {topic} देखकर एक पुराना चेहरा याद आ जाता है।"],
-        educational: ["{topic} में कामयाब होना है तो आज ही ये तीन आदतें छोड़ दीजिए।", "ज़्यादातर लोग {topic} के चक्कर में कीमती वक्त बर्बाद कर रहे हैं।", "सिर्फ 30 सेकंड में समझिए {topic} का सही तरीका।"]
-      },
-      bhojpuri: {
-        action: ["जहाँ {topic} के बात आवेला, उहाँ हमर एगो इशारा काफी रहेला!", "शांति से रहत रहनी... बाकिर {topic} के बाद अब हिसाब बराबर होई।", "एक बेर {topic} शुरू भईल, त पीछे हटे के सवाल ना उठे।"],
-        suspense: ["ओह रात {topic} के बाद जे भईल, पूरा गाँव सन्न रह गईल।", "असली खेल त {topic} से शुरू भईल रहे।", "आखिरी तक देखब त पता चली कि {topic} के पीछे केकर हाथ रहे।"],
-        comedy: ["जब {topic} के टाइम आवेला त सबसे पहिले हमरे दोस्त के पेट दुखाला!", "हम त बस {topic} पुछनी, ई लोग महाभारत ही शुरू क देहल!", "{topic} के नाम सुनते ही आदमी के रंग बदल जाला।"],
-        emotional: ["ज़िंदगी में {topic} के कीमत तब बुझाला जब हाथ में कुछ ना रहेला।", "हँसत चेहरा के पीछे {topic} के केतना दर्द बा, इ सबके ना बुझाला।", "समय बदल जाला बाकिर {topic} के याद कबो ना मिटेला।"],
-        educational: ["रउआ भी {topic} में ई गलती करत बानी त सुधार लीं।", "कम मेहनत में {topic} सही से करे के बा त ध्यान राखीं।", "खाली 30 सेकंड दीं, {topic} के असली तरीका समझ जाइब।"]
-      }
+    // Navigation helper
+    window.switchScreen = function (screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      const navBtn = document.querySelector(`.nav-item[data-screen="${screenId}"]`);
+      if (navBtn) navBtn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    const aiPresets = {
-      suspense: { label: "Suspense / Thriller", shot: "Wide Establishing → ECU → Dutch Angle", angle: "Low / Dutch Angle + ECU", lens: "50mm ya 85mm", light: "Low-Key Thriller Light", env: "Dark/cool room, window shadow, minimal props", acting: "Blink kam, dheemi saans, 2 sec silence", music: "Dark Ambient Drone + SFX (clock tick, heartbeat)", fx: "J-Cut / Invisible Mask Wipe (1917 style)" },
-      action: { label: "Action / Mass", shot: "Low Angle Entry → Handheld Tracking → Slow-Mo Punch", angle: "Low Angle Power Shot + Handheld Tracking", lens: "24mm wide ya 35mm", light: "High-contrast directional / Golden Hour backlight", env: "Open ground, corridor, bada gate, khali road", acting: "Steady gaze, controlled heavy movement", music: "Heavy Bass Percussion + SFX (whoosh, impact)", fx: "Speed Ramp / Whip Pan (Wanted, Baby Driver)" },
-      comedy: { label: "Comedy / Relatable", shot: "Wide Shot → Deadpan Close-Up → Whip Pan", angle: "Eye-Level Wide + Crash Zoom", lens: "24mm ya 35mm", light: "Bright 3-point ya clean daylight", env: "Clean bright room, chai ki dukan, terrace", acting: "Deadpan face, crisp pause, hasna bilkul nahi", music: "Light Quirky Guitar/Tabla + SFX (record scratch)", fx: "Crash Zoom / Whip Pan (The Office style)" },
-      emotional: { label: "Emotional / Grounded", shot: "Wide Silence → Eye-Level Mid → Close-Up Reaction", angle: "Eye-Level ya halka High Angle", lens: "50mm classic portrait", light: "Window Side Light (45° soft)", env: "Simple real ghar ka corner, balcony, khidki", acting: "Nazar neeche/side, dheemi aawaz, no over-acting", music: "Soft Solo Piano / Acoustic Flute + room tone", fx: "J-Cut & L-Cut Audio Bridge (Panchayat style)" }
-    };
-
-    function detectMoodFromText(text) {
-      const t = text.toLowerCase();
-      if (/(raat|andhera|dar|darwaza|khoon|raaz|mystery|chup|dastak|kaamp|suspense|thriller|horror|murder|police|spy|gun|bhool)/.test(t)) return "suspense";
-      if (/(fight|ladai|punch|entry|hero|villain|gussa|bhag|chase|maar|blast|power|action|mass|bike|bullet|swag|wanted)/.test(t)) return "action";
-      if (/(has|hasi|joke|comedy|masti|dost|pagal|drama|funny|bakchodi|chai|baap|mummy|biwi)/.test(t)) return "comedy";
-      if (/(rona|aansu|dard|yaad|maa|papa|akela|udaas|pyar|dhokha|emotional|dil|waqt|ghar|khidki|panchayat)/.test(t)) return "emotional";
-      return "suspense";
-    }
-
-    function detectShotForLine(line, mood, index) {
-      const l = line.toLowerCase();
-      if (/(aankh|eye|hath|hand|phone|message|ring|chabi|key|tear|aansu|kaamp|smile|gasp)/.test(l)) return "Extreme Close-Up (ECU)";
-      if (/(entry|aaya|nikla|khada hai|hero|villain|boss|chal|walk|power)/.test(l)) return "Low Angle / Slow-Mo Entry";
-      if (/(kamra|room|gali|road|shehar|gaon|subah|raat|ghar|terrace|chhat|dukan)/.test(l) && index === 0) return "Wide Establishing Shot";
-      if (/(baat|bola|kaha|suna|argument|jawaab|pucha|call)/.test(l)) return "Over-the-Shoulder (OTS) / Mid";
-      if (/(bhag|run|fight|maar|punch|chase|gira|jhapat)/.test(l)) return "Handheld Tracking Shot";
-      if (/(shock|achanak|twist|dastak|awaz|palta|freeze)/.test(l)) return mood === "comedy" ? "Crash Zoom / Deadpan CU" : "Dutch Angle (15° tilt)";
-      return index === 0 ? "Wide Establishing Shot" : "Close-Up / Eye-Level Reaction";
-    }
-
-    function detectFxForLine(line, mood) {
-      const l = line.toLowerCase();
-      if (/(achanak|shock|twist|dastak|palta|freeze)/.test(l)) return "Crash Zoom / Snap Zoom (Kill Bill style)";
-      if (/(bhag|run|fight|punch|entry|bike|walk)/.test(l)) return "Speed Ramp + Whip Pan (Wanted / Baby Driver)";
-      if (/(baat|bola|kaha|call|suna)/.test(l)) return "J-Cut / L-Cut Audio Bridge (Panchayat style)";
-      if (/(darwaza|raat|andhera|pole|kamra)/.test(l)) return "Invisible Mask Wipe / Match Cut (1917 style)";
-      return aiPresets[mood].fx;
-    }
-
-    // Tab switching
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      });
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchScreen(btn.dataset.screen));
     });
 
-    // File Upload Handler
-    const scriptFileInput = document.getElementById("scriptFileInput");
-    const fileStatus = document.getElementById("fileStatus");
-    const aiScriptInput = document.getElementById("aiScriptInput");
-    scriptFileInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        aiScriptInput.value = event.target.result || "";
-        fileStatus.textContent = `Loaded: ${file.name} — ab "Analyze Script & Generate Scene To-Do" dabayein.`;
-        fileStatus.style.color = "#10b981";
-      };
-      reader.onerror = () => {
-        fileStatus.textContent = "File read nahi ho saki. Kripya .txt file try karein.";
-        fileStatus.style.color = "#ef4444";
-      };
-      reader.readAsText(file);
-    });
-
-    // Render Transitions & FX Tab
-    const fxGrid = document.getElementById("fxGrid");
-    const fxSearchInput = document.getElementById("fxSearchInput");
-    function renderFx() {
-      const q = fxSearchInput.value.toLowerCase().trim();
-      const filtered = fxList.filter(f =>
-        `${f.title} ${f.badge} ${f.ref} ${f.use} ${f.tip} ${f.mistake}`.toLowerCase().includes(q)
-      );
-      fxGrid.innerHTML = filtered.length ? filtered.map(f => `
-        <article class="card">
-          <div class="card-top"><h2>${f.title}</h2><span class="badge pink">${f.badge}</span></div>
-          <div class="info-block music"><strong>World Cinema Reference</strong>${f.ref}</div>
-          <div class="info-block use"><strong>Kab Use Karein</strong>${f.use}</div>
-          <div class="info-block tip"><strong>Shoot Tip</strong>${f.tip}</div>
-          <div class="info-block mistake"><strong>Avoid</strong>${f.mistake}</div>
-          <button class="action-btn" onclick="addShot('FX: ${f.title} (${f.ref})')">+ Add to Shot-List</button>
-        </article>
-      `).join("") : `<p class="empty" style="grid-column:1/-1;">Koi matching transition nahi mila.</p>`;
-    }
-    fxSearchInput.addEventListener("input", renderFx);
-
-    // Render Shot Guide & Screen Frames
-    document.getElementById("shotGuideGrid").innerHTML = shotGuideList.map(s => `
-      <article class="card">
-        <div class="card-top"><h2>${s.title}</h2><span class="badge blue">${s.badge}</span></div>
-        <div class="info-block use"><strong>Kab Use Karein</strong>${s.use}</div>
-        <div class="info-block tip"><strong>Framing Tip</strong>${s.tip}</div>
-        <div class="info-block mistake"><strong>Common Galti</strong>${s.mistake}</div>
-        <button class="action-btn" onclick="addShot('Shot: ${s.title}')">+ Add to Shot-List</button>
-      </article>
-    `).join("");
-
-    document.getElementById("frameGrid").innerHTML = screenFrames.map(f => `
-      <article class="card">
-        <div class="card-top"><h2>${f.title}</h2><span class="badge purple">${f.badge}</span></div>
-        <div class="diagram">${f.svg}</div>
-        <div class="info-block use"><strong>Best For</strong>${f.use}</div>
-        <div class="info-block tip"><strong>Safe Zone Tip</strong>${f.tip}</div>
-        <div class="info-block mistake"><strong>Avoid</strong>${f.mistake}</div>
-        <button class="action-btn" onclick="addShot('Frame: ${f.title}')">+ Add to Shot-List</button>
-      </article>
-    `).join("");
-
-    // Render Movie Ref
-    const movieRefGrid = document.getElementById("movieRefGrid");
-    const movieSearchInput = document.getElementById("movieSearchInput");
-    function renderMovieRefs() {
-      const q = movieSearchInput.value.toLowerCase().trim();
-      const filtered = movieRefs.filter(m =>
-        `${m.title} ${m.badge} ${m.lens} ${m.phone} ${m.angle} ${m.light} ${m.env}`.toLowerCase().includes(q)
-      );
-      movieRefGrid.innerHTML = filtered.length ? filtered.map(m => `
-        <article class="card">
-          <div class="card-top"><h2>${m.title}</h2><span class="badge pink">${m.badge}</span></div>
-          <div class="info-block use"><strong>Reference Lens</strong>${m.lens}</div>
-          <div class="info-block setup"><strong>Phone Zoom Equivalent</strong>${m.phone}</div>
-          <div class="info-block tip"><strong>Camera Angle</strong>${m.angle}</div>
-          <div class="info-block env"><strong>Lighting &amp; Env</strong>${m.light} | ${m.env}</div>
-          <div class="info-block music"><strong>Acting Vibe</strong>${m.acting}</div>
-          <button class="action-btn" onclick="addShot('Movie Ref (${m.title.split('(')[0].trim()}): ${m.badge}')">+ Add to Shot-List</button>
-        </article>
-      `).join("") : `<p class="empty" style="grid-column:1/-1;">Koi matching movie reference nahi mila.</p>`;
-    }
-    movieSearchInput.addEventListener("input", renderMovieRefs);
-
-    // Render Camera Angles
-    const grid = document.getElementById("anglesGrid");
-    const searchInput = document.getElementById("searchInput");
-    let activeFilter = "all";
-    function renderAngles() {
-      const q = searchInput.value.toLowerCase().trim();
-      const filtered = angles.filter(a => {
-        const matchTag = activeFilter === "all" || a.tag === activeFilter;
-        return matchTag && `${a.title} ${a.badge} ${a.use} ${a.tip} ${a.mistake}`.toLowerCase().includes(q);
-      });
-      grid.innerHTML = filtered.length ? filtered.map(a => `
-        <article class="card">
-          <div class="card-top"><h2>${a.title}</h2><span class="badge">${a.badge}</span></div>
-          <div class="diagram">${a.svg}</div>
-          <div class="info-block use"><strong>Kab use karein</strong>${a.use}</div>
-          <div class="info-block tip"><strong>Actor Direction</strong>${a.tip}</div>
-          <div class="info-block mistake"><strong>Common Galti</strong>${a.mistake}</div>
-          <button class="action-btn" onclick="addShot('Angle: ${a.title}')">+ Add to Shot-List</button>
-        </article>
-      `).join("") : `<p class="empty" style="grid-column:1/-1;">Koi matching angle nahi mila.</p>`;
-    }
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderAngles();
-      });
-    });
-    searchInput.addEventListener("input", renderAngles);
-
-    // Render Lighting, Lens, Acting, Background
-    document.getElementById("lightingGrid").innerHTML = lightingList.map(l => `
-      <article class="card">
-        <div class="card-top"><h2>${l.title}</h2><span class="badge blue">${l.badge}</span></div>
-        <div class="info-block setup"><strong>Setup Kaise Karein</strong>${l.setup}</div>
-        <div class="info-block use"><strong>Best For</strong>${l.use}</div>
-        <div class="info-block mistake"><strong>Common Galti</strong>${l.mistake}</div>
-        <button class="action-btn" onclick="addShot('Light: ${l.title}')">+ Add to Shot-List</button>
-      </article>
-    `).join("");
-
-    document.getElementById("lensGrid").innerHTML = lensList.map(l => `
-      <article class="card">
-        <div class="card-top"><h2>${l.title}</h2><span class="badge">${l.badge}</span></div>
-        <div class="info-block use"><strong>Kab Use Karein</strong>${l.use}</div>
-        <div class="info-block tip"><strong>Phone / Camera Tip</strong>${l.tip}</div>
-        <div class="info-block mistake"><strong>Dhyan Rakhein</strong>${l.mistake}</div>
-        <button class="action-btn" onclick="addShot('Lens: ${l.title}')">+ Add to Shot-List</button>
-      </article>
-    `).join("");
-
-    document.getElementById("actingGrid").innerHTML = actingList.map(a => `
-      <article class="card">
-        <div class="card-top"><h2>${a.title}</h2><span class="badge green">${a.badge}</span></div>
-        <div class="info-block use"><strong>Aankhein</strong>${a.eyes}</div>
-        <div class="info-block setup"><strong>Body Language</strong>${a.body}</div>
-        <div class="info-block tip"><strong>Voice &amp; Pause</strong>${a.voice}</div>
-        <div class="info-block mistake"><strong>Avoid</strong>${a.avoid}</div>
-        <button class="action-btn" onclick="addShot('Acting: ${a.title}')">+ Add to Shot-List</button>
-      </article>
-    `).join("");
-
-    document.getElementById("envGrid").innerHTML = envList.map(e => `
-      <article class="card">
-        <div class="card-top"><h2>${e.title}</h2><span class="badge purple">${e.badge}</span></div>
-        <div class="info-block env"><strong>Location</strong>${e.location}</div>
-        <div class="info-block use"><strong>Background Props</strong>${e.props}</div>
-        <div class="info-block tip"><strong>Color &amp; Depth</strong>${e.depth}</div>
-        <button class="action-btn" onclick="addShot('BG: ${e.title}')">+ Add to Shot-List</button>
-      </article>
-    `).join("");
-
-    // Hooks Generator
-    const hooksOutput = document.getElementById("hooksOutput");
-    function generateHooks() {
-      const lang = document.getElementById("hookLang").value;
-      const mood = document.getElementById("hookMood").value;
-      const topic = document.getElementById("hookTopic").value.trim() || (lang === "hindi" ? "यह फैसला" : lang === "bhojpuri" ? "ई बात" : "is scene");
-      hooksOutput.innerHTML = hookTemplates[lang][mood].map(t => {
-        const line = t.replaceAll("{topic}", topic);
-        const safeLine = line.replace(/'/g, "\\'");
-        return `
-          <div class="hook-card">
-            <div><div class="hook-text">${line}</div><div class="hook-meta">${lang.toUpperCase()} • ${mood.toUpperCase()}</div></div>
-            <button class="copy-btn" onclick="copyText('${safeLine}', this)">Copy</button>
-          </div>`;
-      }).join("");
-    }
-    window.copyText = function (text, btn) {
-      navigator.clipboard.writeText(text);
-      const old = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = old, 1200);
-    };
-    document.getElementById("generateHooksBtn").addEventListener("click", generateHooks);
-
-    // Scene-by-Scene To-Do State
-    let sceneTodos = JSON.parse(localStorage.getItem("creatorSceneTodos") || "[]");
-    const sceneTodoSection = document.getElementById("sceneTodoSection");
-    const sceneBreakdownList = document.getElementById("sceneBreakdownList");
-    const sceneProgressTitle = document.getElementById("sceneProgressTitle");
-    const sceneProgressBar = document.getElementById("sceneProgressBar");
-
-    function renderSceneTodos() {
-      localStorage.setItem("creatorSceneTodos", JSON.stringify(sceneTodos));
-      if (!sceneTodos.length) { sceneTodoSection.style.display = "none"; return; }
-      sceneTodoSection.style.display = "block";
-      const doneCount = sceneTodos.filter(s => s.done).length;
-      const pct = Math.round((doneCount / sceneTodos.length) * 100);
-      sceneProgressTitle.textContent = `Scene-by-Scene To-Do List (${doneCount} / ${sceneTodos.length} Scenes Shot • ${pct}%)`;
-      sceneProgressBar.style.width = `${pct}%`;
-
-      sceneBreakdownList.innerHTML = sceneTodos.map((s, i) => {
-        const safeNote = `Scene ${i + 1}: ${s.shot} | ${s.fx || ""} | ${s.line.slice(0, 32).replace(/'/g, "")}`;
-        return `
-          <div class="scene-card ${s.done ? "scene-done" : ""}">
-            <div class="scene-card-head">
-              <label class="scene-check-label">
-                <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSceneTodo(${i})" />
-                <span>Shot ${i + 1} ${s.done ? "✓ Done" : ""}</span>
-              </label>
-              <span class="badge">${s.moodLabel}</span>
-            </div>
-            <div class="scene-line">${s.line}</div>
-            <div style="font-size:0.85rem;color:#d1d5db;">
-              <strong>Shot / Angle:</strong> ${s.shot} &nbsp;|&nbsp;
-              <strong>Light:</strong> ${s.light} &nbsp;|&nbsp;
-              <strong>Transition / FX:</strong> <span style="color:#f9a8d4;">${s.fx || "Cut"}</span> &nbsp;|&nbsp;
-              <strong>Music/SFX:</strong> ${s.music}
-            </div>
-            <div class="scene-actions">
-              <button class="action-btn primary-outline" style="margin-top:0;" onclick="generateShotFrame(${i})">Generate Storyboard Frame</button>
-              <button class="action-btn" style="margin-top:0;" onclick="addShot('${safeNote}')">+ Add to Quick Shot-List</button>
-            </div>
-            <div class="scene-frame-box" id="sceneFrameBox-${i}"></div>
-          </div>`;
-      }).join("");
-    }
-
-    window.toggleSceneTodo = function (i) { sceneTodos[i].done = !sceneTodos[i].done; renderSceneTodos(); };
-    window.generateShotFrame = function (i) {
-      const s = sceneTodos[i];
-      const box = document.getElementById(`sceneFrameBox-${i}`);
+    // AI Example Image Loader
+    window.loadExampleImage = function (boxId, promptText, seedNum) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
       box.classList.add("show");
-      box.innerHTML = `<span class="hint">Shot ${i + 1} ka storyboard frame ban raha hai...</span>`;
-      const prompt = `cinematic film still storyboard frame, ${s.shot}, ${s.mood} mood, ${s.line.slice(0, 140)}, realistic Indian cinema lighting, 35mm film grain`;
-      const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=432&nologo=true&seed=${i + 101}`;
+      box.innerHTML = `<span class="hint">Visual reference load ho raha hai...</span>`;
       const img = new Image();
       img.onload = () => {
         box.innerHTML = "";
         box.appendChild(img);
-        const cap = document.createElement("div");
-        cap.className = "hint";
-        cap.style.marginTop = "6px";
-        cap.textContent = "Image par long-press / right-click karke save kar sakte hain.";
-        box.appendChild(cap);
       };
-      img.onerror = () => { box.innerHTML = `<span class="hint">Free image server abhi busy hai — thodi der baad try karein.</span>`; };
-      img.src = imgUrl;
+      img.onerror = () => {
+        box.innerHTML = `<span class="hint">Free image server abhi busy hai — thodi der baad dobara tap karein.</span>`;
+      };
+      img.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptText)}?width=640&height=360&nologo=true&seed=${seedNum || 42}`;
     };
+
+    // Data
+    const fxList = [
+      { title: "Match Cut", badge: "World Cinema", ref: "2001: A Space Odyssey", use: "Ek shot ke shape/action ko agle shot ke same shape/action se jodna.", tip: "Dono shots mein object same size aur position par rakhein.", bad: "Opposite lighting/direction se cut jarring lagta hai.", prompt: "cinematic film match cut transition concept spinning ceiling fan to car wheel", svg: `<svg width="200" height="84" viewBox="0 0 200 84"><circle cx="62" cy="42" r="22" fill="none" stroke="#ec4899" stroke-width="2.5"/><path d="M62 20 L62 64 M40 42 L84 42" stroke="#f59e0b" stroke-width="2"/><polygon points="94,42 106,36 106,48" fill="#10b981"/><circle cx="138" cy="42" r="22" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 3"/></svg>` },
+      { title: "Whip Pan Transition", badge: "High Energy", ref: "Baby Driver, Whiplash", use: "Comedy/action mein ek location se doosri par fast energy se jaane ke liye.", tip: "Camera right side tez ghumayein, agle shot mein left se right entry lein.", bad: "Motion blur kam ho to cut smooth nahi dikhta.", prompt: "cinematic whip pan motion blur transition Indian street high energy", svg: `<svg width="200" height="84" viewBox="0 0 200 84"><line x1="20" y1="26" x2="140" y2="26" stroke="#f59e0b" stroke-width="2" opacity="0.5"/><line x1="35" y1="42" x2="175" y2="42" stroke="#ec4899" stroke-width="3"/><line x1="20" y1="58" x2="140" y2="58" stroke="#f59e0b" stroke-width="2" opacity="0.5"/><polygon points="182,42 166,33 166,51" fill="#ec4899"/></svg>` },
+      { title: "J-Cut & L-Cut", badge: "Natural / Pro", ref: "Panchayat, The Godfather", use: "Visual cut se pehle agle scene ki aawaz (J-Cut) ya baad mein (L-Cut) lana.", tip: "Video clip ko 0.5–1.5s aage/peeche kheench kar audio overlap hone dein.", bad: "Har dialogue par straight cut lagana stiff lagta hai.", prompt: "moody dramatic Indian film room dialogue scene warm light", svg: `<svg width="200" height="84" viewBox="0 0 200 84"><rect x="20" y="16" width="76" height="22" rx="4" fill="#3b82f6"/><rect x="98" y="16" width="82" height="22" rx="4" fill="#8b5cf6"/><rect x="20" y="46" width="54" height="22" rx="4" fill="#10b981"/><rect x="76" y="46" width="104" height="22" rx="4" fill="#f59e0b"/></svg>` },
+      { title: "Speed Ramp", badge: "Action / Mass", ref: "Wanted, 300, RRR", use: "Punch, bike entry ya hero reveal par Fast → Slow-Mo impact.", tip: "60fps ya 120fps par shoot karein.", bad: "30fps ko zyada slow karne par footage atakti hai.", prompt: "dramatic slow motion action movie still Indian hero punch golden backlight", svg: `<svg width="200" height="84" viewBox="0 0 200 84"><path d="M20 66 L65 20 L115 20 L135 56 L180 56" fill="none" stroke="#f59e0b" stroke-width="3"/><circle cx="65" cy="20" r="5" fill="#ec4899"/><circle cx="135" cy="56" r="5" fill="#10b981"/></svg>` },
+      { title: "Invisible Mask Wipe", badge: "Seamless", ref: "1917, Birdman", use: "Dark pole/deewar ke peeche se camera guzaar kar seamless cut lagana.", tip: "Jab object poori screen dhak le, wahan cut lagayein.", bad: "Dono shots mein speed match na karna.", prompt: "one take cinema still passing behind dark pillar Indian corridor moody", svg: `<svg width="200" height="84" viewBox="0 0 200 84"><rect x="18" y="14" width="76" height="56" rx="4" fill="#1f2937" stroke="#3b82f6"/><rect x="106" y="14" width="76" height="56" rx="4" fill="#1f2937" stroke="#10b981"/><rect x="86" y="6" width="28" height="72" rx="3" fill="#000" stroke="#f59e0b" stroke-width="2"/></svg>` },
+      { title: "Crash Zoom", badge: "Shock / Comedy", ref: "The Office, Kill Bill", use: "Twist, shock ya deadpan punchline par sharp zoom.", tip: "4K mein shoot karke sharp keyframes + bass SFX lagayein.", bad: "Har dialogue par zoom lagana.", prompt: "shocked character eyes sudden close up cinema still", svg: `<svg width="200" height="84" viewBox="0 0 200 84"><rect x="30" y="10" width="140" height="64" rx="4" fill="none" stroke="#4b5563"/><rect x="66" y="24" width="68" height="36" rx="4" fill="none" stroke="#ec4899" stroke-width="2.5"/><circle cx="100" cy="42" r="9" fill="#f59e0b"/></svg>` }
+    ];
+
+    const guideData = {
+      angles: [
+        { title: "Low Angle Power Shot", badge: "Action / Power", use: "Hero, villain ya punch ko bada dikhane ke liye.", tip: "Waist/knee level se upar tilt karein.", bad: "Bahut neeche se lene par chhat zyada dikhti hai.", prompt: "low angle power shot Indian hero dramatic sky", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="90" cy="24" r="12" fill="#f59e0b"/><path d="M58 74 C58 44, 122 44, 122 74" fill="#374151"/><polygon points="90,80 78,64 102,64" fill="#10b981"/></svg>` },
+        { title: "Eye-Level Shot", badge: "Grounded / Real", use: "Normal dialogue aur emotional storytelling.", tip: "Lens actor ki aankhon ke barabar rakhein.", bad: "Camera upar/neeche hone se real feel kam hota hai.", prompt: "eye level portrait Indian actor soft window light", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="90" cy="34" r="13" fill="#f59e0b"/><path d="M62 74 C62 52, 118 52, 118 74" fill="#374151"/><line x1="15" y1="34" x2="165" y2="34" stroke="#f59e0b" stroke-dasharray="4 4"/></svg>` },
+        { title: "Dutch Angle (Tilted)", badge: "Suspense", use: "Shock, mystery, horror aur twist scenes.", tip: "10–20 degree tilt hi rakhein.", bad: "Poori video tedhi rakhna ajeeb lagta hai.", prompt: "dutch angle tilted shot suspense hallway mystery", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><g transform="rotate(-12 90 42)"><rect x="35" y="10" width="110" height="64" rx="4" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="90" cy="34" r="11" fill="#f59e0b"/></g></svg>` },
+        { title: "Shot-Reverse-Shot", badge: "Dual Role", use: "Ek hi actor se 2 roles shoot karne ke liye.", tip: "Role A RIGHT aur Role B LEFT dekhe.", bad: "Dono ek side dekhein to confusion hota hai.", prompt: "two characters talking shot reverse shot cinema still", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="45" cy="40" r="11" fill="#f59e0b"/><circle cx="135" cy="40" r="11" fill="#10b981"/><line x1="58" y1="40" x2="122" y2="40" stroke="#9ca3af" stroke-dasharray="4 3"/></svg>` }
+      ],
+      shots: [
+        { title: "Wide Establishing (WS)", badge: "Location", use: "Poora location aur mood dikhane ke liye.", tip: "Actor ke sar aur pair dono safe rakhein.", bad: "Dialogue close emotions ke liye galat.", prompt: "wide establishing shot Indian street dusk cinema", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="18" y="10" width="144" height="64" rx="4" fill="none" stroke="#3b82f6"/><circle cx="90" cy="44" r="6" fill="#f59e0b"/></svg>` },
+        { title: "Medium Shot (MS)", badge: "Dialogue", use: "Kamar se upar — Reels aur dialogue ke liye best.", tip: "Hand gestures aur face dono saaf dikhein.", bad: "Headroom bahut khali mat chhodein.", prompt: "medium shot Indian actor talking natural light", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="34" y="10" width="112" height="64" rx="4" fill="none" stroke="#f59e0b"/><circle cx="90" cy="30" r="10" fill="#f59e0b"/><path d="M66 74 C66 46, 114 46, 114 74" fill="#374151"/></svg>` },
+        { title: "Extreme Close-Up (ECU)", badge: "Clue / Tension", use: "Aankhein, kaamptha haath, phone ya clue.", tip: "1–2 sec silent hold + SFX.", bad: "Low light mein noise badhta hai.", prompt: "extreme close up dramatic eyes thriller still", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><ellipse cx="90" cy="42" rx="30" ry="13" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="90" cy="42" r="7" fill="#f59e0b"/></svg>` }
+      ],
+      lighting: [
+        { title: "Window Side Light", badge: "Free Cinema", use: "Emotional & grounded dialogue scenes.", tip: "Khidki ko 45° side par rakhein, tubelight band.", bad: "Khidki ke saamne baithne se face flat hota hai.", prompt: "window side light portrait soft shadow 45 degree", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="18" y="16" width="12" height="52" fill="#60a5fa"/><polygon points="30,16 116,30 116,54 30,68" fill="#60a5fa" opacity="0.2"/><circle cx="102" cy="42" r="13" fill="#f59e0b"/></svg>` },
+        { title: "Low-Key Thriller Light", badge: "Suspense", use: "Crime, mystery aur horror scenes.", tip: "Room dark, sirf 1 directional light side se.", bad: "Bilkul neeche se light sirf horror mein karein.", prompt: "low key chiaroscuro thriller lighting portrait", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="14" y="10" width="152" height="64" rx="4" fill="#05070a"/><circle cx="92" cy="42" r="14" fill="#f59e0b"/><path d="M92 28 A14 14 0 0 1 92 56 Z" fill="#000"/></svg>` },
+        { title: "Golden Hour Backlight", badge: "Outdoor", use: "Hero entry aur emotional ending.", tip: "Subah 6–7:30 ya shaam 4:30–6 baje shoot karein.", bad: "Dopahar 12 baje ki tez dhoop avoid karein.", prompt: "golden hour sunset backlight silhouette Indian outdoor", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="90" cy="36" r="22" fill="#f59e0b" opacity="0.35"/><circle cx="90" cy="44" r="10" fill="#111827" stroke="#fde68a" stroke-width="2"/></svg>` }
+      ],
+      lens: [
+        { title: "24mm (Wide)", badge: "Phone 1x", use: "Vlogs, location aur mass entry.", tip: "Energy aur scale badhata hai.", bad: "Face ke bilkul paas distorting lagta hai.", prompt: "24mm wide angle lens cinematic Indian street", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="30" cy="42" r="6" fill="#3b82f6"/><polygon points="36,42 160,12 160,72" fill="#3b82f6" opacity="0.2" stroke="#3b82f6"/></svg>` },
+        { title: "35mm / 50mm (Natural)", badge: "Storyteller", use: "Short films, dialogue aur solo reels.", tip: "Natural eye-view aur soft blur.", bad: "Chhote kamre mein space kam pad sakta hai.", prompt: "50mm classic portrait lens bokeh film still", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="30" cy="42" r="6" fill="#10b981"/><polygon points="36,42 160,24 160,60" fill="#10b981" opacity="0.2" stroke="#10b981"/></svg>` },
+        { title: "85mm (Telephoto)", badge: "Phone 2x/3x", use: "Strong close-ups aur emotional drama.", tip: "Creamy cinematic background blur.", bad: "Shoot distance zyada chahiye.", prompt: "85mm telephoto close up portrait bokeh cinema", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><circle cx="30" cy="42" r="6" fill="#ec4899"/><polygon points="36,42 160,33 160,51" fill="#ec4899" opacity="0.25" stroke="#ec4899"/></svg>` }
+      ],
+      bg: [
+        { title: "3-Feet Rule (Depth)", badge: "Pro Rule", use: "Har indoor/room shoot ke liye.", tip: "Deewar se 3–5 ft aage khade hon, clutter hatayein.", bad: "Deewar se chipak kar khade hona.", prompt: "cinematic Indian room background depth warm lamp", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="18" y="12" width="144" height="60" rx="4" fill="#111827" stroke="#8b5cf6"/><circle cx="110" cy="42" r="10" fill="#f59e0b"/></svg>` },
+        { title: "Foreground Blur", badge: "3D Feel", use: "Static shots ko cinematic banane ke liye.", tip: "Camera ke side mein paudha ya door edge rakhein.", bad: "Subject ka face block nahi hona chahiye.", prompt: "foreground blur plant framing Indian film still", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="18" y="12" width="32" height="60" fill="#10b981" opacity="0.3"/><circle cx="105" cy="42" r="12" fill="#f59e0b"/></svg>` }
+      ],
+      frame: [
+        { title: "9:16 (Vertical)", badge: "Reels / Shorts", use: "Instagram Reels, Shorts, Status.", tip: "Upar/neeche 15% safe zone khali rakhein.", bad: "Face ko captions ke peeche rakhna.", prompt: "vertical 9:16 reel composition portrait safe zone", svg: `<svg width="160" height="84" viewBox="0 0 160 84"><rect x="58" y="6" width="44" height="72" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="80" cy="38" r="8" fill="#10b981"/></svg>` },
+        { title: "16:9 / 2.39:1 (Cinema)", badge: "YouTube / Film", use: "Short films aur YouTube landscape videos.", tip: "Rule of Thirds grid on karke shoot karein.", bad: "Headroom cut kar dena.", prompt: "2.39:1 anamorphic letterbox film still Indian night", svg: `<svg width="160" height="84" viewBox="0 0 160 84"><rect x="14" y="14" width="132" height="56" rx="4" fill="none" stroke="#3b82f6"/><rect x="14" y="14" width="132" height="10" fill="#000"/><rect x="14" y="60" width="132" height="10" fill="#000"/><circle cx="80" cy="42" r="7" fill="#ec4899"/></svg>` }
+      ],
+      movie: [
+        { title: "Panchayat Style", badge: "35mm / 50mm", use: "Grounded rural & real storytelling.", tip: "Phone 1x/2x + Eye-Level + natural daylight.", bad: "Heavy melodrama avoid karein.", prompt: "grounded rural Indian web series daylight still", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="18" y="12" width="144" height="60" rx="4" fill="#172026" stroke="#10b981"/><circle cx="72" cy="42" r="9" fill="#f59e0b"/><circle cx="110" cy="42" r="9" fill="#10b981"/></svg>` },
+        { title: "Wanted Style", badge: "24mm / 85mm", use: "Mass action aur slow-mo hero entry.", tip: "Low Angle + Golden backlight + 60fps.", bad: "Kam light mein 60fps shoot karna.", prompt: "low angle Bollywood mass hero entry backlight", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><rect x="18" y="12" width="144" height="60" rx="4" fill="#1f1712" stroke="#f59e0b"/><circle cx="90" cy="28" r="10" fill="#f59e0b"/><path d="M72 64 L82 40 L98 40 L108 64" fill="#374151"/></svg>` },
+        { title: "Bhool Bhulaiyaa Style", badge: "35mm + ECU", use: "Horror/mystery corridor suspense.", tip: "Dutch angle + 1 warm lamp + silence.", bad: "Har waqt loud scream music.", prompt: "spooky Indian palace corridor dim warm lamp", svg: `<svg width="180" height="84" viewBox="0 0 180 84"><g transform="rotate(-8 90 42)"><rect x="26" y="14" width="128" height="56" rx="4" fill="#15101a" stroke="#ec4899"/></g></svg>` }
+      ],
+      acting: [
+        { title: "Suspense / Dar", badge: "Tension", use: "Thriller & mystery scenes.", tip: "Blink kam, dheemi saans, 2 sec silence.", bad: "Zyada eyebrows hilana (over-acting)." },
+        { title: "Comedy (Deadpan)", badge: "Timing", use: "Relatable & punchline reels.", tip: "Serious face + 1 sec freeze reaction.", bad: "Khud joke bolte waqt hasna." },
+        { title: "Emotional / Real", badge: "Grounded", use: "Monologue & drama.", tip: "Nazar halka neeche, dheemi bhari aawaz.", bad: "Zabardasti cheekhna/rona." }
+      ]
+    };
+
+    const hookSamples = {
+      hinglish: [
+        "Us raat ek aisi galti hui... jiske baad koi wapas nahi aaya.",
+        "Hum ladai shuru nahi karte... par khatam zaroor karte hain.",
+        "Bhai maine sirf ek help maangi thi, inhone poora drama bana diya!"
+      ],
+      hindi: [
+        "उस रात जो हुआ, उसकी किसी ने कल्पना भी नहीं की थी।",
+        "शोर मचाने वालों को नहीं, काम खत्म करने वालों को याद रखा जाता है।",
+        "कुछ बातें वक्त निकल जाने के बाद ही समझ आती हैं।"
+      ],
+      bhojpuri: [
+        "ओह रात के बाद जे भईल, पूरा गाँव सन्न रह गईल।",
+        "जहाँ हमर नाम आवेला, उहाँ एगो इशारा काफी रहेला!",
+        "जब दोस्त से मदद के टाइम आवेला, त सबसे पहिले ओकर पेट दुखाला!"
+      ]
+    };
+
+    // Render FX Screen
+    const fxGrid = document.getElementById("fxGrid");
+    const fxSearchInput = document.getElementById("fxSearchInput");
+    function renderFx() {
+      const q = fxSearchInput.value.toLowerCase().trim();
+      const filtered = fxList.filter(f => `${f.title} ${f.badge} ${f.ref} ${f.use}`.toLowerCase().includes(q));
+      fxGrid.innerHTML = filtered.length ? filtered.map((f, i) => `
+        <div class="app-card">
+          <div class="card-head"><h3>${f.title}</h3><span class="badge pink">${f.badge}</span></div>
+          <div class="diagram">${f.svg}</div>
+          <div class="img-box" id="fxImg-${i}"></div>
+          <div class="kv pink"><strong>World Cinema Ref</strong>${f.ref}</div>
+          <div class="kv use"><strong>Kab Use Karein</strong>${f.use}</div>
+          <div class="kv tip"><strong>Shoot Tip</strong>${f.tip}</div>
+          <div class="kv bad"><strong>Avoid</strong>${f.bad}</div>
+          <div class="btn-row">
+            <button class="sec-btn blue" onclick="loadExampleImage('fxImg-${i}', '${f.prompt}', ${10 + i})">Example Image</button>
+            <button class="sec-btn" onclick="addShot('FX: ${f.title} (${f.ref})')">+ Add to List</button>
+          </div>
+        </div>`).join("") : `<p class="empty">Koi matching transition nahi mila.</p>`;
+    }
+    fxSearchInput.addEventListener("input", renderFx);
+
+    // Render Guide Screen
+    const guideContent = document.getElementById("guideContent");
+    function renderGuide(key) {
+      if (key === "hooks") {
+        guideContent.innerHTML = `
+          <div class="app-card">
+            <label class="field-label">Language</label>
+            <select id="hookLangSel" class="select" onchange="renderHookList()">
+              <option value="hinglish">Hinglish</option>
+              <option value="hindi">Hindi</option>
+              <option value="bhojpuri">Bhojpuri</option>
+            </select>
+          </div>
+          <div id="hookListBox"></div>`;
+        renderHookList();
+        return;
+      }
+      const list = guideData[key] || [];
+      guideContent.innerHTML = list.map((item, i) => `
+        <div class="app-card">
+          <div class="card-head"><h3>${item.title}</h3><span class="badge">${item.badge}</span></div>
+          ${item.svg ? `<div class="diagram">${item.svg}</div><div class="img-box" id="gImg-${key}-${i}"></div>` : ""}
+          <div class="kv use"><strong>Kab Use Karein</strong>${item.use}</div>
+          <div class="kv tip"><strong>Tip</strong>${item.tip}</div>
+          <div class="kv bad"><strong>Avoid</strong>${item.bad}</div>
+          <div class="btn-row">
+            ${item.prompt ? `<button class="sec-btn blue" onclick="loadExampleImage('gImg-${key}-${i}', '${item.prompt}', ${100 + i})">Example Image</button>` : ""}
+            <button class="sec-btn" onclick="addShot('${item.title}')">+ Add to List</button>
+          </div>
+        </div>`).join("");
+    }
+    window.renderHookList = function () {
+      const lang = document.getElementById("hookLangSel").value;
+      document.getElementById("hookListBox").innerHTML = hookSamples[lang].map(line => `
+        <div class="app-card">
+          <div style="font-size:0.95rem;">${line}</div>
+          <button class="sec-btn amber" onclick="navigator.clipboard.writeText('${line.replace(/'/g, "\\'")}');this.textContent='Copied!'">Copy Hook</button>
+        </div>`).join("");
+    };
+    document.querySelectorAll("#guideChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#guideChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderGuide(chip.dataset.guide);
+      });
+    });
+
+    // AI Script Director + File Upload
+    const aiPresets = {
+      suspense: { label: "Suspense / Thriller", angle: "Low / Dutch Angle + ECU", lens: "50mm / 85mm", light: "Low-Key Thriller Light", env: "Dark room, window shadow", acting: "Blink kam, 2s silence", music: "Dark Drone + Clock Tick", fx: "J-Cut / Mask Wipe (1917)" },
+      action: { label: "Action / Mass", angle: "Low Angle + Tracking", lens: "24mm / 35mm", light: "Golden Backlight", env: "Corridor / open road", acting: "Steady gaze, heavy movement", music: "Heavy Bass + Whoosh", fx: "Speed Ramp + Whip Pan" },
+      comedy: { label: "Comedy / Relatable", angle: "Eye-Level + Crash Zoom", lens: "24mm / 35mm", light: "Bright Daylight", env: "Clean bright room", acting: "Deadpan face, no smiling", music: "Quirky Guitar/Tabla", fx: "Crash Zoom / Whip Pan" },
+      emotional: { label: "Emotional / Real", angle: "Eye-Level / High Angle", lens: "50mm Portrait", light: "Window Side Light (45°)", env: "Simple balcony / room", acting: "Eyes down, soft voice", music: "Solo Piano / Flute", fx: "J-Cut / L-Cut (Panchayat)" }
+    };
+
+    function detectMood(t) {
+      t = t.toLowerCase();
+      if (/(raat|andhera|dar|darwaza|khoon|raaz|dastak|kaamp|suspense|thriller|horror|police|gun)/.test(t)) return "suspense";
+      if (/(fight|ladai|punch|entry|hero|villain|gussa|bhag|chase|action|mass|bike|wanted)/.test(t)) return "action";
+      if (/(has|hasi|joke|comedy|dost|pagal|drama|funny|chai)/.test(t)) return "comedy";
+      if (/(rona|aansu|dard|yaad|maa|papa|akela|udaas|pyar|emotional|panchayat)/.test(t)) return "emotional";
+      return "suspense";
+    }
+
+    function detectShot(l, m, i) {
+      l = l.toLowerCase();
+      if (/(aankh|hath|phone|key|tear|aansu|kaamp)/.test(l)) return "Extreme Close-Up (ECU)";
+      if (/(entry|aaya|hero|walk|power)/.test(l)) return "Low Angle / Slow-Mo";
+      if (/(kamra|room|gali|road|gaon|raat|ghar)/.test(l) && i === 0) return "Wide Establishing Shot";
+      if (/(bhag|run|fight|punch|chase)/.test(l)) return "Handheld Tracking Shot";
+      if (/(achanak|shock|twist|dastak|palta)/.test(l)) return m === "comedy" ? "Crash Zoom" : "Dutch Angle (15°)";
+      return i === 0 ? "Wide Establishing Shot" : "Close-Up Reaction";
+    }
+
+    document.getElementById("scriptFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById("aiScriptInput").value = ev.target.result || "";
+        const st = document.getElementById("fileStatus");
+        st.textContent = `Loaded: ${file.name}`;
+        st.style.color = "#10b981";
+      };
+      reader.readAsText(file);
+    });
+
+    // Scene-by-Scene To-Do State
+    let sceneTodos = JSON.parse(localStorage.getItem("creatorSceneTodos") || "[]");
+    function renderSceneTodos() {
+      localStorage.setItem("creatorSceneTodos", JSON.stringify(sceneTodos));
+      const box = document.getElementById("sceneBreakdownList");
+      const done = sceneTodos.filter(s => s.done).length;
+      const total = sceneTodos.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("sceneProgressTitle").textContent = `Scene To-Do (${done} / ${total} • ${pct}%)`;
+      document.getElementById("sceneProgressBar").style.width = `${pct}%`;
+
+      if (!total) {
+        box.innerHTML = `<div class="app-card"><p class="empty">Abhi koi script analyze nahi hua hai.<br>Neeche <strong>Scene</strong> tab mein script upload/paste karein.</p></div>`;
+        return;
+      }
+
+      box.innerHTML = sceneTodos.map((s, i) => `
+        <div class="app-card scene-card ${s.done ? "done" : ""}">
+          <div class="card-head">
+            <label class="scene-check">
+              <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleScene(${i})" />
+              <span>Shot ${i + 1} ${s.done ? "✓" : ""}</span>
+            </label>
+            <span class="badge">${s.moodLabel}</span>
+          </div>
+          <div class="scene-line">${s.line}</div>
+          <div class="kv use"><strong>Shot &amp; Light</strong>${s.shot} • ${s.light}</div>
+          <div class="kv pink"><strong>FX &amp; Music</strong>${s.fx} • ${s.music}</div>
+          <div class="btn-row">
+            <button class="sec-btn blue" onclick="loadExampleImage('sf-${i}', 'cinematic storyboard frame ${s.shot} ${s.mood} mood ${s.line.slice(0,100).replace(/'/g,'')}', ${200 + i})">Storyboard Frame</button>
+            <button class="sec-btn" onclick="addShot('Shot ${i + 1}: ${s.shot} | ${s.fx}')">+ Add to List</button>
+          </div>
+          <div class="img-box" id="sf-${i}"></div>
+        </div>`).join("");
+    }
+    window.toggleScene = function (i) { sceneTodos[i].done = !sceneTodos[i].done; renderSceneTodos(); };
 
     document.getElementById("copyScenesBtn").addEventListener("click", () => {
       if (!sceneTodos.length) return;
-      const text = sceneTodos.map((s, i) => `${s.done ? "[x]" : "[ ]"} Shot ${i + 1} (${s.moodLabel})\nLine: ${s.line}\nShot/Angle: ${s.shot} | Light: ${s.light} | FX: ${s.fx || "Cut"} | Music: ${s.music}`).join("\n\n");
-      navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyScenesBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = "Copy Full List", 1400);
+      const txt = sceneTodos.map((s, i) => `${s.done ? "[x]" : "[ ]"} Shot ${i + 1}: ${s.line}\n${s.shot} | ${s.light} | ${s.fx} | ${s.music}`).join("\n\n");
+      navigator.clipboard.writeText(txt);
+      const b = document.getElementById("copyScenesBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => b.textContent = "Copy All Shots", 1200);
     });
     document.getElementById("resetScenesBtn").addEventListener("click", () => { sceneTodos = []; renderSceneTodos(); });
 
-    // AI Script Director Handler
     document.getElementById("aiGenBtn").addEventListener("click", () => {
-      const script = aiScriptInput.value.trim();
+      const script = document.getElementById("aiScriptInput").value.trim();
+      if (!script) { alert("Pehle script upload ya paste karein."); return; }
       let mood = document.getElementById("aiMood").value;
-      const shotChoice = document.getElementById("aiShot").value;
-      if (!script) { alert("Pehle script file upload karein ya paste karein."); return; }
-      if (mood === "auto") mood = detectMoodFromText(script);
+      if (mood === "auto") mood = detectMood(script);
       const p = aiPresets[mood];
-      const chosenShotLabel = shotChoice === "auto" ? p.shot : `${shotChoice.toUpperCase()} + ${p.shot}`;
-      const prompt = `cinematic film still storyboard, ${shotChoice === "auto" ? "cinematic framing" : shotChoice}, ${mood} mood, ${script.replace(/\s+/g, " ").slice(0, 180)}, realistic Indian setting`;
-      const frame = document.getElementById("aiPreviewFrame");
-      frame.innerHTML = `<span class="hint">Master storyboard preview ban raha hai...</span>`;
-      const img = new Image();
-      img.onload = () => { frame.innerHTML = ""; frame.appendChild(img); };
-      img.onerror = () => { frame.innerHTML = `<span class="hint">Free image server abhi busy hai — neeche Scene-by-Scene To-Do List ready hai!</span>`; };
-      img.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=432&nologo=true`;
 
+      document.getElementById("overallResultCard").style.display = "flex";
+      document.getElementById("detectedMoodBadge").textContent = p.label;
+      loadExampleImage("masterFrameBox", `cinematic film still storyboard, ${mood} mood, ${script.replace(/\s+/g, " ").slice(0, 150)}, Indian cinema`, 77);
       document.getElementById("aiBreakdown").innerHTML = `
-        <div class="info-block use" style="margin-top:8px;"><strong>Detected Mood</strong>${p.label}</div>
-        <div class="info-block setup" style="margin-top:6px;"><strong>Shots Sequence</strong>${chosenShotLabel}</div>
-        <div class="info-block use" style="margin-top:6px;"><strong>Camera Angle &amp; Lens</strong>${p.angle} | ${p.lens}</div>
-        <div class="info-block setup" style="margin-top:6px;"><strong>Lighting Setup</strong>${p.light}</div>
-        <div class="info-block env" style="margin-top:6px;"><strong>Background</strong>${p.env}</div>
-        <div class="info-block tip" style="margin-top:6px;"><strong>Acting</strong>${p.acting}</div>
-        <div class="info-block music" style="margin-top:6px;"><strong>Transition / FX</strong>${p.fx}</div>
-        <div class="info-block music" style="margin-top:6px;"><strong>Music &amp; SFX</strong>${p.music}</div>
-        <button class="action-btn" style="width:100%;margin-top:10px;" onclick="addShot('Script Plan (${p.label}): ${p.angle} • ${p.fx}')">+ Save Overall Plan to Shot-List</button>
-      `;
+        <div class="kv use"><strong>Angle &amp; Lens</strong>${p.angle} • ${p.lens}</div>
+        <div class="kv blue"><strong>Light &amp; BG</strong>${p.light} • ${p.env}</div>
+        <div class="kv tip"><strong>Acting</strong>${p.acting}</div>
+        <div class="kv pink"><strong>FX &amp; Music</strong>${p.fx} • ${p.music}</div>
+        <button class="sec-btn amber" style="width:100%;margin-top:4px;" onclick="switchScreen('shotsScreen')">Open Scene-by-Scene To-Do →</button>`;
 
       const lines = script.split(/\n+|(?<=[.!?।])\s+/).map(l => l.trim()).filter(l => l.length > 3).slice(0, 12);
       sceneTodos = lines.map((line, i) => {
-        const lineMood = detectMoodFromText(line) || mood;
-        const lp = aiPresets[lineMood];
-        return {
-          line,
-          mood: lineMood,
-          moodLabel: lp.label,
-          shot: detectShotForLine(line, lineMood, i),
-          light: lp.light.split("(")[0].trim(),
-          fx: detectFxForLine(line, lineMood),
-          music: lp.music,
-          done: false
-        };
+        const lm = detectMood(line) || mood;
+        const lp = aiPresets[lm];
+        return { line, mood: lm, moodLabel: lp.label, shot: detectShot(line, lm, i), light: lp.light, fx: lp.fx, music: lp.music, done: false };
       });
       renderSceneTodos();
     });
 
     // Quick Shot-List Checklist
-    const shotForm = document.getElementById("shotForm");
-    const shotInput = document.getElementById("shotInput");
-    const shotListEl = document.getElementById("shotList");
     let shots = JSON.parse(localStorage.getItem("creatorShots") || "[]");
     function renderShots() {
       localStorage.setItem("creatorShots", JSON.stringify(shots));
-      shotListEl.innerHTML = shots.length ? shots.map((s, i) => `
-        <li class="shot-item ${s.done ? "done" : ""}">
-          <div class="shot-left" onclick="toggleShot(${i})"><input type="checkbox" ${s.done ? "checked" : ""} /><span>${s.text}</span></div>
+      const el = document.getElementById("shotList");
+      el.innerHTML = shots.length ? shots.map((s, i) => `
+        <div class="todo-item ${s.done ? "done" : ""}">
+          <label class="todo-left"><input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleShot(${i})" /><span>${s.text}</span></label>
           <button class="del-btn" onclick="deleteShot(${i})">✕</button>
-        </li>`).join("") : `<p class="empty">Abhi koi shot note add nahi hai.</p>`;
+        </div>`).join("") : `<p class="empty">Abhi list khali hai.</p>`;
     }
     window.addShot = function (text) { shots.push({ text, done: false }); renderShots(); };
     window.toggleShot = function (i) { shots[i].done = !shots[i].done; renderShots(); };
     window.deleteShot = function (i) { shots.splice(i, 1); renderShots(); };
-    shotForm.addEventListener("submit", e => { e.preventDefault(); if (!shotInput.value.trim()) return; addShot(shotInput.value.trim()); shotInput.value = ""; });
+    document.getElementById("shotForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("shotInput");
+      if (!inp.value.trim()) return;
+      addShot(inp.value.trim());
+      inp.value = "";
+    });
     document.getElementById("clearShotsBtn").addEventListener("click", () => { shots = []; renderShots(); });
 
     // Init
     renderFx();
-    renderMovieRefs();
-    renderAngles();
-    generateHooks();
+    renderGuide("angles");
     renderSceneTodos();
     renderShots();
   </script>
