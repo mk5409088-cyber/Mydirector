@@ -38,74 +38,75 @@
     header {
       background: linear-gradient(180deg, #161b26 0%, #0f1117 100%);
       border-bottom: 1px solid var(--border);
-      padding: 24px 16px 16px;
+      padding: 20px 14px 12px;
       text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    header h1 {
-      font-size: 1.7rem;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
-    }
+    header h1 { font-size: 1.5rem; letter-spacing: -0.3px; margin-bottom: 4px; }
+    header h1 span { color: var(--accent); }
+    header p { color: var(--muted); font-size: 0.85rem; max-width: 720px; margin: 0 auto 12px; }
 
-    header h1 span {
-      color: var(--accent);
+    /* Scrollable Top Tab Bar */
+    .tabs-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 680px;
-      margin: 0 auto 16px;
-    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
 
     .tabs {
-      display: flex;
+      display: inline-flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-width: 980px;
-      margin: 0 auto;
+      flex-wrap: nowrap;
+      gap: 7px;
+      padding: 2px 4px 6px;
+      min-width: max-content;
     }
 
     .tab-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: 0.2s;
     }
 
-    .tab-btn:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
 
-    .tab-btn.active {
-      background: var(--accent);
+    /* Special Highlighted Button for Transitions & FX */
+    .tab-btn.special-btn {
+      border-color: var(--pink);
+      color: #f9a8d4;
+      background: rgba(236, 72, 153, 0.14);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.25);
+    }
+    .tab-btn.special-btn:hover {
+      background: rgba(236, 72, 153, 0.25);
+      color: #fff;
+    }
+    .tab-btn.special-btn.active {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
       color: #111;
-      border-color: var(--accent);
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(236, 72, 153, 0.45);
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 22px 16px;
-    }
-
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 
     .search-box, .select-box, textarea {
       width: 100%;
@@ -119,16 +120,21 @@
     }
 
     textarea { resize: vertical; line-height: 1.5; }
+    .search-box:focus, .select-box:focus, textarea:focus { border-color: var(--accent); }
 
-    .search-box:focus, .select-box:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .filters {
+    .upload-box {
+      border: 1px dashed var(--accent);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
     }
+
+    .upload-box input[type="file"] { color: var(--text); font-size: 0.88rem; cursor: pointer; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
       padding: 7px 14px;
@@ -162,20 +168,9 @@
       transition: 0.2s;
     }
 
-    .card:hover {
-      background: var(--card-hover);
-      border-color: #3b445c;
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .card h2 { font-size: 1.08rem; color: var(--text); }
+    .card:hover { background: var(--card-hover); border-color: #3b445c; transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h2 { font-size: 1.06rem; color: var(--text); }
 
     .badge {
       background: var(--accent-soft);
@@ -191,12 +186,13 @@
     .badge.blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
     .badge.green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
     .badge.purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+    .badge.pink { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
 
     .diagram {
       background: #10131b;
       border: 1px solid var(--border);
       border-radius: 10px;
-      height: 106px;
+      height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -240,6 +236,7 @@
     }
 
     .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .action-btn.primary-outline { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
     .hook-controls {
       display: grid;
@@ -301,15 +298,8 @@
       white-space: nowrap;
     }
 
-    .ai-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 820px) {
-      .ai-layout { grid-template-columns: 1fr; }
-    }
+    .ai-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .ai-layout { grid-template-columns: 1fr; } }
 
     .ai-box {
       background: var(--card);
@@ -325,7 +315,7 @@
       background: #0b0d12;
       border: 1px dashed var(--border);
       border-radius: 12px;
-      min-height: 240px;
+      min-height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -334,19 +324,45 @@
       padding: 10px;
     }
 
-    .preview-frame img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-    }
+    .preview-frame img { width: 100%; height: auto; border-radius: 8px; display: block; }
 
-    .scene-chip-list {
-      margin-top: 16px;
+    /* Scene-by-Scene To-Do List */
+    .scene-todo-header {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
+
+    .scene-todo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #0b0d12;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--good));
+      transition: width 0.25s ease;
+    }
+
+    .scene-chip-list { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
 
     .scene-card {
       background: var(--card);
@@ -355,16 +371,29 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transition: 0.2s;
     }
 
-    .scene-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .scene-card.scene-done {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.05);
     }
+
+    .scene-card.scene-done .scene-line { text-decoration: line-through; color: var(--muted); }
+
+    .scene-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .scene-check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .scene-check-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--good); cursor: pointer; }
 
     .scene-line {
       font-size: 0.92rem;
@@ -374,6 +403,19 @@
       border-radius: 8px;
       border-left: 3px solid var(--accent);
     }
+
+    .scene-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .scene-frame-box {
+      background: #0b0d12;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      display: none;
+    }
+    .scene-frame-box.show { display: block; }
+    .scene-frame-box img { width: 100%; max-width: 520px; border-radius: 8px; display: block; margin: 0 auto; }
 
     .pro-rules {
       margin-top: 20px;
@@ -395,14 +437,7 @@
       padding: 18px;
     }
 
-    .shotlist-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .shotlist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
 
     .clear-btn {
       padding: 6px 12px;
@@ -414,12 +449,7 @@
       cursor: pointer;
     }
 
-    .shot-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
+    .shot-form { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 
     .shot-form input {
       flex: 1;
@@ -468,35 +498,47 @@
 
   <header>
     <h1>Creator <span>Pro Hub</span></h1>
-    <p>Apna Script paste karein aur turant paayein Shots, Camera Angles, Lighting, Background, Acting aur Music ka complete Director's Breakdown.</p>
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="aiTab">AI Script Director</button>
-      <button class="tab-btn" data-tab="anglesTab">Angles</button>
-      <button class="tab-btn" data-tab="lightingTab">Lighting</button>
-      <button class="tab-btn" data-tab="lensTab">Lens</button>
-      <button class="tab-btn" data-tab="hooksTab">Hooks</button>
-      <button class="tab-btn" data-tab="actingTab">Acting</button>
-      <button class="tab-btn" data-tab="envTab">Environment</button>
+    <p>Script → Scene → Shot → Camera Angle → Lighting → Background → Lens → Screen Frame → Transitions &amp; FX</p>
+    <div class="tabs-wrap">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="sceneTab">Scene</button>
+        <button class="tab-btn special-btn" data-tab="fxTab">⚡ Transitions &amp; FX</button>
+        <button class="tab-btn" data-tab="shotTab">Shot</button>
+        <button class="tab-btn" data-tab="anglesTab">Camera Angle</button>
+        <button class="tab-btn" data-tab="lightingTab">Lighting</button>
+        <button class="tab-btn" data-tab="envTab">Background</button>
+        <button class="tab-btn" data-tab="lensTab">Lens</button>
+        <button class="tab-btn" data-tab="frameTab">Screen Frame</button>
+        <button class="tab-btn" data-tab="movieRefTab">Movie Ref</button>
+        <button class="tab-btn" data-tab="hooksTab">Hooks</button>
+        <button class="tab-btn" data-tab="actingTab">Acting</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- TAB 1: AI SCRIPT DIRECTOR -->
-    <section id="aiTab" class="tab-panel active">
+    <!-- TAB 1: SCENE (AI Script Director + Scene-by-Scene To-Do) -->
+    <section id="sceneTab" class="tab-panel active">
       <div class="ai-layout">
         <div class="ai-box">
           <h2>AI Script Director &amp; Scene Analyzer</h2>
-          <p class="hint">Apna poora script (ya 1–2 line ka scene) neeche paste karein. Agent usse analyze karke Shot, Camera Angle, Lighting, Background, Acting aur Music type suggest karega.</p>
+          <p class="hint">Script upload ya paste karein — automatic <strong>Scene-by-Scene To-Do List</strong>, <strong>Transition/FX</strong> aur per-shot <strong>Storyboard Frame</strong> banega.</p>
+
+          <div class="upload-box">
+            <label class="field-label" for="scriptFileInput" style="color:var(--accent);margin-bottom:2px;">Upload Script File (.txt, .md, .csv)</label>
+            <input type="file" id="scriptFileInput" accept=".txt,.md,.csv,text/plain" />
+            <span class="hint" id="fileStatus">Koi file select nahi hui hai.</span>
+          </div>
 
           <div>
-            <label class="field-label" for="aiScriptInput">Apna Script / Scene Yahan Likhein ya Paste Karein</label>
-            <textarea id="aiScriptInput" rows="7" placeholder="Example:&#10;Raat ka waqt hai, andhera kamra.&#10;Rohan window ke paas khada hai, hath mein phone kaamp raha hai.&#10;Achanak darwaze par tez dastak hoti hai..."></textarea>
+            <label class="field-label" for="aiScriptInput">Ya Script / Scene Yahan Paste Karein</label>
+            <textarea id="aiScriptInput" rows="7" placeholder="Example:&#10;Raat ka waqt hai, andhera kamra.&#10;Rohan khidki ke paas khada hai, hath mein phone kaamp raha hai.&#10;Achanak darwaze par tez dastak hoti hai..."></textarea>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
-              <label class="field-label" for="aiMood">Mood (Auto-detect ya Chunein)</label>
+              <label class="field-label" for="aiMood">Mood</label>
               <select id="aiMood" class="select-box">
                 <option value="auto">Auto-Detect from Script</option>
                 <option value="suspense">Suspense / Thriller</option>
@@ -517,28 +559,55 @@
             </div>
           </div>
 
-          <button class="gen-btn" id="aiGenBtn" style="width:100%;">Analyze Script &amp; Generate Guide</button>
-          <p class="hint">Storyboard preview free tier (Pollinations.ai) se load hota hai.</p>
+          <button class="gen-btn" id="aiGenBtn" style="width:100%;">Analyze Script &amp; Generate Scene To-Do</button>
         </div>
 
         <div class="ai-box">
-          <h2>Storyboard Preview &amp; Overall Setup</h2>
+          <h2>Master Storyboard Preview &amp; Setup</h2>
           <div class="preview-frame" id="aiPreviewFrame">
-            <span class="hint">Script paste karke "Analyze Script &amp; Generate Guide" dabayein.</span>
+            <span class="hint">Script upload ya paste karke "Analyze Script &amp; Generate Scene To-Do" dabayein.</span>
           </div>
           <div id="aiBreakdown"></div>
         </div>
       </div>
 
-      <div id="sceneBreakdownList" class="scene-chip-list"></div>
+      <div id="sceneTodoSection" style="display:none;">
+        <div class="scene-todo-header">
+          <div class="scene-todo-top">
+            <div>
+              <h3 id="sceneProgressTitle">Scene-by-Scene To-Do List (0 / 0 Scenes Shot)</h3>
+              <span class="hint">Shoot ke waqt checkbox tick karein — progress browser mein save rehta hai.</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="copy-btn" id="copyScenesBtn">Copy Full List</button>
+              <button class="clear-btn" id="resetScenesBtn">Reset To-Do</button>
+            </div>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="sceneProgressBar"></div></div>
+        </div>
+        <div id="sceneBreakdownList" class="scene-chip-list"></div>
+      </div>
     </section>
 
-    <!-- TAB 2: ANGLES -->
+    <!-- SPECIAL TAB: TRANSITIONS & FX -->
+    <section id="fxTab" class="tab-panel">
+      <div class="controls">
+        <input type="text" id="fxSearchInput" class="search-box" placeholder="Search transition ya film reference (e.g., Match Cut, Whip Pan, 1917, Baby Driver, Speed Ramp)..." />
+      </div>
+      <div class="grid" id="fxGrid"></div>
+    </section>
+
+    <!-- TAB: SHOT -->
+    <section id="shotTab" class="tab-panel">
+      <div class="grid" id="shotGuideGrid"></div>
+    </section>
+
+    <!-- TAB: CAMERA ANGLE -->
     <section id="anglesTab" class="tab-panel">
       <div class="controls">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search angle ya scene mood (e.g., action, comedy, suspense, low angle, solo)..." />
+        <input type="text" id="searchInput" class="search-box" placeholder="Search camera angle ya mood (e.g., action, comedy, suspense, low angle, solo)..." />
         <div class="filters" id="filterButtons">
-          <button class="filter-btn active" data-filter="all">All Shots</button>
+          <button class="filter-btn active" data-filter="all">All Angles</button>
           <button class="filter-btn" data-filter="action">Action</button>
           <button class="filter-btn" data-filter="comedy">Comedy</button>
           <button class="filter-btn" data-filter="suspense">Suspense</button>
@@ -550,17 +619,43 @@
       <div class="grid" id="anglesGrid"></div>
     </section>
 
-    <!-- TAB 3: LIGHTING -->
+    <!-- TAB: LIGHTING -->
     <section id="lightingTab" class="tab-panel">
       <div class="grid" id="lightingGrid"></div>
     </section>
 
-    <!-- TAB 4: LENS -->
+    <!-- TAB: BACKGROUND -->
+    <section id="envTab" class="tab-panel">
+      <div class="grid" id="envGrid"></div>
+      <div class="pro-rules">
+        <h3>Chhote Budget Mein Pro Background ke 3 Rules</h3>
+        <ul>
+          <li><strong>3-Feet Rule:</strong> Character ko deewar se chipka kar mat khada karein; 3–5 feet aage laane se shadow wall par nahi padti aur background naturally blur hota hai.</li>
+          <li><strong>Clutter Hatao Rule:</strong> Record dabane se pehle board, charger wire, bikhre kapde ya towel frame se hata dein.</li>
+          <li><strong>Foreground Depth:</strong> Camera ke side mein halka blurred element (paudha, door edge ya grill) rakhne se 3D cinema look aata hai.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB: LENS -->
     <section id="lensTab" class="tab-panel">
       <div class="grid" id="lensGrid"></div>
     </section>
 
-    <!-- TAB 5: HOOK GENERATOR -->
+    <!-- TAB: SCREEN FRAME -->
+    <section id="frameTab" class="tab-panel">
+      <div class="grid" id="frameGrid"></div>
+    </section>
+
+    <!-- TAB: MOVIE REF -->
+    <section id="movieRefTab" class="tab-panel">
+      <div class="controls">
+        <input type="text" id="movieSearchInput" class="search-box" placeholder="Search movie style (e.g., Panchayat, Wanted, Bhool Bhulaiyaa, Thriller)..." />
+      </div>
+      <div class="grid" id="movieRefGrid"></div>
+    </section>
+
+    <!-- TAB: HOOKS -->
     <section id="hooksTab" class="tab-panel">
       <div class="hook-controls">
         <div>
@@ -590,7 +685,7 @@
       <div id="hooksOutput"></div>
     </section>
 
-    <!-- TAB 6: ACTING -->
+    <!-- TAB: ACTING -->
     <section id="actingTab" class="tab-panel">
       <div class="grid" id="actingGrid"></div>
       <div class="pro-rules">
@@ -602,27 +697,14 @@
       </div>
     </section>
 
-    <!-- TAB 7: ENVIRONMENT -->
-    <section id="envTab" class="tab-panel">
-      <div class="grid" id="envGrid"></div>
-      <div class="pro-rules">
-        <h3>Chhote Budget Mein Pro Background ke 3 Rules</h3>
-        <ul>
-          <li><strong>3-Feet Rule:</strong> Character ko deewar se chipka kar mat khada karein; 3–5 feet aage laane se shadow wall par nahi padti aur background naturally blur hota hai.</li>
-          <li><strong>Clutter Hatao Rule:</strong> Record dabane se pehle board, charger wire, bikhre kapde ya towel frame se hata dein.</li>
-          <li><strong>Foreground Depth:</strong> Camera ke side mein halka blurred element (paudha, door edge ya grill) rakhne se 3D cinema look aata hai.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SHARED SHOT-LIST -->
+    <!-- SHARED QUICK SHOT-LIST -->
     <section class="shotlist-section">
       <div class="shotlist-header">
         <h3>Quick Shot-List Checklist</h3>
         <button class="clear-btn" id="clearShotsBtn">Clear All</button>
       </div>
       <form class="shot-form" id="shotForm">
-        <input type="text" id="shotInput" placeholder="e.g., Scene 1: Low Angle + Window Light + 50mm..." required />
+        <input type="text" id="shotInput" placeholder="e.g., Scene 1: Low Angle + Window Light + 50mm + Whip Pan..." required />
         <button type="submit">+ Add Note</button>
       </form>
       <ul class="shot-list" id="shotList"></ul>
@@ -631,213 +713,206 @@
   </main>
 
   <script>
-    const angles = [
+    const fxList = [
       {
-        title: "Handheld Tracking Shot",
-        tag: "action",
-        badge: "Action / Chase",
-        use: "Fight, chase, bhagne ya kisi tense movement ko raw aur real energy dene ke liye.",
-        tip: "Camera ke saath actor ki speed match karein. Halka natural shake scene mein adrenaline badhata hai.",
-        mistake: "Bahut zyada tez hilane se audience ko samajh nahi aata ki frame mein kya ho raha hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><path d="M25 60 Q70 20, 120 46 T160 32" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="120" cy="46" r="10" fill="#10b981"/><polygon points="158,32 146,26 148,40" fill="#f59e0b"/></svg>`
+        title: "Match Cut",
+        badge: "World Cinema",
+        ref: "2001: A Space Odyssey, Lawrence of Arabia",
+        use: "Ek shot ke shape, object ya action ko doosre shot ke same shape/action se jodna (e.g., ghoomte hue pankhe se gadi ka tyre).",
+        tip: "Dono shots mein object ko frame ke exact same position aur size par shoot karein.",
+        mistake: "Lighting ya movement direction bilkul ulta rakhne se cut jarring lagta hai."
       },
       {
-        title: "Low Angle Power Shot",
-        tag: "action",
-        badge: "Action / Power",
-        use: "Punch, fight finisher, villain ya hero ko bada aur khatarnak dikhane ke liye.",
-        tip: "Camera ko waist ya knee level se upar tilt karein. Movement camera ke paas se guzre to impact double hota hai.",
-        mistake: "Bahut zyada neeche se lene par chhat (ceiling) zyada dikhti hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="24" r="13" fill="#f59e0b"/><path d="M58 76 C58 46, 122 46, 122 76" fill="#374151"/><polygon points="90,82 78,66 102,66" fill="#10b981"/></svg>`
+        title: "Whip Pan Transition",
+        badge: "High Energy",
+        ref: "Baby Driver, Whiplash (Edgar Wright style)",
+        use: "Comedy, action ya ek location se doosri location par fast energy ke saath jaane ke liye.",
+        tip: "Pehle shot ke end mein camera right side tez ghumayein, aur agle shot ke start mein left se right entry lein.",
+        mistake: "Motion blur kam ho to cut smooth nahi dikhta — tez pan + whoosh SFX lagayein."
       },
       {
-        title: "Eye-Level Shot",
-        tag: "emotional",
-        badge: "Grounded / Real",
-        use: "Normal baat-cheet, emotional scenes, aur natural storytelling ke liye.",
-        tip: "Camera lens actor ki aankhon ke barabar rakhein. Natural expression par dhyan dein.",
-        mistake: "Camera thoda upar ya neeche rakhne se honest feel kam ho jata hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="34" r="14" fill="#f59e0b" opacity="0.9"/><path d="M62 76 C62 54, 118 54, 118 76" fill="#374151"/><line x1="15" y1="34" x2="165" y2="34" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5"/></svg>`
+        title: "J-Cut & L-Cut (Audio Bridge)",
+        badge: "Natural / Pro",
+        ref: "Panchayat, The Godfather",
+        use: "Visual badalne se pehle agle scene ki aawaz (J-Cut) ya agle scene mein pichhle scene ki aawaz (L-Cut) jaane dena.",
+        tip: "Edit mein sirf video clip ko 0.5–1.5 second peeche/aage kheenchein aur dialogue overlap hone dein.",
+        mistake: "Har dialogue par straight cut lagane se video robotic aur stiff lagti hai."
       },
       {
-        title: "High Angle Shot",
-        tag: "emotional",
-        badge: "Lonely / Weak",
-        use: "Character ko akela, udaas, dar hua ya tension mein dikhane ke liye.",
-        tip: "Actor neeche ya side mein dekhe aur kandhe thode jhuke rakhe.",
-        mistake: "Comedy ya confident scene mein use karne se character kamzor lagta hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="50" r="11" fill="#f59e0b"/><path d="M70 78 C70 62, 110 62, 110 78" fill="#374151"/><polygon points="90,8 78,24 102,24" fill="#ef4444"/></svg>`
+        title: "Speed Ramp (Fast → Slow-Mo)",
+        badge: "Action / Mass",
+        ref: "Wanted, 300, RRR style action",
+        use: "Punch, bike entry, sunglasses reveal ya hero walk par sudden impact dikhane ke liye.",
+        tip: "60fps ya 120fps par shoot karein taaki edit mein slow motion bilkul smooth rahe.",
+        mistake: "Normal 24/30fps footage ko zyada slow karne par video atak-atak kar chalti hai."
       },
       {
-        title: "Extreme Close-Up (ECU)",
-        tag: "suspense",
-        badge: "Suspense / Clue",
-        use: "Aankhon ka dar, haath ka kaampna, chabi/phone/clue ya jhoot pakde jane ka pal dikhane ke liye.",
-        tip: "Sound design (clock tick/heartbeat) ke saath 1–2 second ka silent hold rakhein.",
-        mistake: "Light kam hone par grain/noise zyada dikhta hai, halka side light zaroor rakhein.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="36" y="16" width="108" height="54" rx="6" fill="none" stroke="#ef4444" stroke-width="2"/><ellipse cx="90" cy="43" rx="30" ry="14" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="90" cy="43" r="7" fill="#f59e0b"/></svg>`
+        title: "Invisible Mask Wipe",
+        badge: "Seamless",
+        ref: "1917, Birdman",
+        use: "Kisi dark pole, deewar ya character ke peeche se camera guzaar kar bina cut feel ke agla scene lana.",
+        tip: "Foreground object jab screen ko poora cover kar le, wahan cut/mask lagayein.",
+        mistake: "Camera ki movement speed dono shots mein match na karna."
       },
       {
-        title: "Dutch Angle (Tilted)",
-        tag: "suspense",
-        badge: "Shock / Mystery",
-        use: "Suspense, confusion, horror ya kisi achanak twist ke waqt.",
-        tip: "Frame ko sirf 10-20 degree hi tedha karein. Straight lines wale background par effect badhta hai.",
-        mistake: "Poori video tedhi rakhne se viewer ko ajeeb lagne lagta hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><g transform="rotate(-12 90 43)"><rect x="35" y="10" width="110" height="66" rx="4" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="90" cy="34" r="12" fill="#f59e0b"/><path d="M68 72 C68 52, 112 52, 112 72" fill="#374151"/></g></svg>`
-      },
-      {
-        title: "Whip Pan / Crash Zoom",
-        tag: "comedy",
-        badge: "Comedy / Shock",
-        use: "Ajeeb reaction, punchline ya pakde jane par comic timing double karne ke liye.",
-        tip: "Punchline bolne ke turant baad doosre character ke deadpan face par tez zoom/pan karein.",
-        mistake: "Har dialogue par zoom lagane se joke ka asar khatam ho jata hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="44" y="16" width="92" height="54" rx="4" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/><line x1="20" y1="43" x2="62" y2="43" stroke="#f59e0b" stroke-width="2.5"/><line x1="118" y1="43" x2="160" y2="43" stroke="#f59e0b" stroke-width="2.5"/><circle cx="90" cy="43" r="12" fill="#f59e0b"/></svg>`
-      },
-      {
-        title: "Wide Shot (Establishing)",
-        tag: "comedy",
-        badge: "Timing / Location",
-        use: "Location dikhane aur physical comedy / body language timing ke liye.",
-        tip: "Comedy mein poori body aur aas-paas ka reaction ek saath dikhna zaroori hota hai.",
-        mistake: "Cluttered background rakhne se main actor highlight nahi hota.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="18" y="8" width="144" height="70" rx="4" fill="none" stroke="#9ca3af" stroke-width="1.5"/><circle cx="90" cy="44" r="7" fill="#f59e0b"/><rect x="85" y="52" width="10" height="20" rx="2" fill="#374151"/></svg>`
-      },
-      {
-        title: "Slow-Mo Hero Walk",
-        tag: "entry",
-        badge: "Mass Entry",
-        use: "Mass entry, sunglasses/jacket reveal aur attitude punch ke liye.",
-        tip: "60fps ya 120fps par low angle se shoot karein aur edit mein speed 50% kar dein.",
-        mistake: "Kam light mein 60/120fps shoot karne par video dark aa sakti hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="24" r="12" fill="#f59e0b"/><path d="M68 74 L82 40 L98 40 L112 74" fill="#374151"/><polygon points="90,82 78,68 102,68" fill="#f59e0b"/></svg>`
-      },
-      {
-        title: "Shot-Reverse-Shot (Dual Role)",
-        tag: "solo",
-        badge: "Solo / 2 Roles",
-        use: "Ek hi actor se 2 roles shoot karne ya natural dialogue scene ke liye.",
-        tip: "Role A ko camera ke RIGHT dekhne ko bolein aur Role B ko LEFT. 180-degree line mat todein.",
-        mistake: "Dono characters ek hi side dekhein to viewer confuse ho jata hai.",
-        svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="45" cy="40" r="12" fill="#f59e0b"/><circle cx="135" cy="40" r="12" fill="#10b981"/><line x1="60" y1="40" x2="120" y2="40" stroke="#9ca3af" stroke-dasharray="4 3" stroke-width="1.5"/></svg>`
+        title: "Crash Zoom / Snap Zoom",
+        badge: "Shock / Comedy",
+        ref: "The Office, Kill Bill",
+        use: "Achanak twist, reaction ya deadpan punchline par viewer ka dhyan kheenchne ke liye.",
+        tip: "4K mein shoot karke edit mein sharp zoom-in keyframes lagayein + bass/pop SFX.",
+        mistake: "Har 5 second mein zoom lagane se drama ka asar khatam ho jata hai."
       }
     ];
 
+    const shotGuideList = [
+      { title: "Extreme Wide Shot (EWS)", badge: "Location", use: "Poora gaon, shehar, road ya scene ki duniya establish karne ke liye.", tip: "Actor chhota dikhta hai — location aur mood hero hota hai.", mistake: "Isme dialogue ya fine expressions mat shoot karein." },
+      { title: "Wide / Full Shot (WS)", badge: "Body / Action", use: "Actor ki poori body, movement, fight ya physical comedy dikhane ke liye.", tip: "Sar aur pair dono frame mein safe gap ke saath rakhein.", mistake: "Cluttered background rakhne se subject kho jata hai." },
+      { title: "Medium Shot (MS)", badge: "Dialogue", use: "Kamar se upar tak framing — normal baat-cheet aur Reels ke liye best.", tip: "Hand gestures aur face dono ek saath capture hote hain.", mistake: "Headroom bahut zyada khali chhodna." },
+      { title: "Close-Up (CU)", badge: "Emotion", use: "Chehre ka reaction, dard, gussa, suspense aur punchline ke liye.", tip: "Eyes ko frame ke upar wale third line (Rule of Thirds) par rakhein.", mistake: "Chin ya forehead ko ajeeb tarah cut karna." },
+      { title: "Extreme Close-Up (ECU)", badge: "Detail / Clue", use: "Sirf aankhein, kaamptha haath, phone message, chabi ya clue dikhane ke liye.", tip: "1–2 second ka silent hold aur sound effect impact double karta hai.", mistake: "Kam light mein blur/noise aa sakta hai." },
+      { title: "Over-the-Shoulder (OTS)", badge: "Conversation", use: "Do characters ki baat-cheet mein depth aur connection dikhane ke liye.", tip: "Aage wale actor ka kandha halka blur rakhein, peeche wala sharp.", mistake: "180-degree line todne se viewer confuse ho jata hai." }
+    ];
+
+    const screenFrames = [
+      {
+        title: "9:16 (Vertical — Reels / Shorts)",
+        badge: "Reels / Shorts",
+        use: "Instagram Reels, YouTube Shorts aur WhatsApp Status ke liye standard frame.",
+        tip: "Upar aur neeche 15% jagah caption/icons ke liye khali (safe zone) rakhein.",
+        mistake: "Face ko bilkul neeche rakhne se captions ke peeche chhup jata hai.",
+        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="58" y="6" width="44" height="78" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/><line x1="58" y1="20" x2="102" y2="20" stroke="#374151" stroke-dasharray="3 2"/><line x1="58" y1="68" x2="102" y2="68" stroke="#374151" stroke-dasharray="3 2"/><circle cx="80" cy="40" r="8" fill="#10b981"/></svg>`
+      },
+      {
+        title: "16:9 (Widescreen — YouTube / Short Film)",
+        badge: "YouTube / Film",
+        use: "YouTube long videos, short films aur landscape storytelling ke liye.",
+        tip: "Rule of Thirds grid on karein aur subject ko center ke bajay side line par rakhein.",
+        mistake: "Ek hi shot mein bina wajah zoom/crop karke quality kharab karna.",
+        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="18" y="16" width="124" height="58" rx="4" fill="none" stroke="#3b82f6" stroke-width="2"/><line x1="59" y1="16" x2="59" y2="74" stroke="#374151" stroke-dasharray="3 2"/><line x1="101" y1="16" x2="101" y2="74" stroke="#374151" stroke-dasharray="3 2"/><circle cx="59" cy="42" r="8" fill="#f59e0b"/></svg>`
+      },
+      {
+        title: "2.39:1 (Cinematic Scope / Letterbox)",
+        badge: "Cinema Look",
+        use: "Thriller, action ya short film ko theatre/movie feel dene ke liye.",
+        tip: "16:9 shoot karein aur edit mein upar-neeche halka black bar (crop) lagayein.",
+        mistake: "Shoot karte waqt vertical headroom dhyan na rakhne se sir cut sakta hai.",
+        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="14" y="16" width="132" height="58" rx="4" fill="none" stroke="#4b5563" stroke-width="1.5"/><rect x="14" y="16" width="132" height="12" fill="#000"/><rect x="14" y="62" width="132" height="12" fill="#000"/><circle cx="80" cy="45" r="8" fill="#ec4899"/></svg>`
+      },
+      {
+        title: "4:5 / 1:1 (Feed Post / Square)",
+        badge: "Instagram Feed",
+        use: "Instagram feed posts, teasers aur promotional motion posters ke liye.",
+        tip: "Text aur main subject center box mein rakhein taaki kisi screen par crop na ho.",
+        mistake: "Edge par important dialogue subtitles rakhna.",
+        svg: `<svg width="160" height="90" viewBox="0 0 160 90"><rect x="44" y="10" width="72" height="70" rx="4" fill="none" stroke="#8b5cf6" stroke-width="2"/><circle cx="80" cy="42" r="9" fill="#8b5cf6" opacity="0.8"/></svg>`
+      }
+    ];
+
+    const movieRefs = [
+      { title: "Panchayat Style (Grounded Rural / Real)", badge: "35mm / 50mm", lens: "35mm (baatcheet + location) aur 50mm (real close reaction)", phone: "Phone 1x (35mm feel) ya 2x optical zoom (50mm reaction)", angle: "Eye-Level static tripod shots.", light: "Natural daylight / Window Side Light (45° soft shadow).", acting: "Underplayed, real pauses, normal everyday tone.", env: "Simple real ghar ka aangan, balcony, chai ki dukan." },
+      { title: "Wanted Style (Mass Action / Hero Entry)", badge: "24mm / 85mm", lens: "24mm (wide power walk/action) aur 85mm (slow-mo intense face reveal)", phone: "Phone 0.5x/1x (wide energy) + 2x/3x zoom (compressed close-up)", angle: "Low Angle Power Shot + Handheld Tracking.", light: "High-contrast directional light / Golden Hour backlight.", acting: "Steady gaze, slow controlled head turn, kam aur heavy dialogue.", env: "Corridor, open ground, bada gate ya khali road." },
+      { title: "Bhool Bhulaiyaa Style (Horror / Mystery)", badge: "35mm + ECU", lens: "35mm (spooky corridor depth) aur 85mm/ECU (ankhein, darwaza)", phone: "Phone 1x (corridor depth) + 2x zoom close-up for reactions", angle: "Dutch Angle (10–15° tilt) + Slow Push-In.", light: "Low-Key Thriller Light — sirf 1 warm lamp/torch side se.", acting: "Blink kam, aahat sunte waqt 2 second ka complete silence.", env: "Purana kamra, hawa se hilte parde, shadow lines." },
+      { title: "Crime Thriller / Dark Noir Style", badge: "50mm / 85mm", lens: "50mm ya 85mm shallow depth", phone: "Phone Portrait/2x–3x zoom with exposure slightly down (-0.3 to -0.7)", angle: "Tight OTS, ECU (hands/clues), High Angle.", light: "Cool dark ambient room + single warm practical lamp.", acting: "Controlled tension, halki dheemi saans, micro-expressions.", env: "Diwar se 3–4 ft door, dark corner, table lamp." }
+    ];
+
+    const angles = [
+      { title: "Handheld Tracking Shot", tag: "action", badge: "Action / Chase", use: "Fight, chase, bhagne ya tense movement ko raw energy dene ke liye.", tip: "Camera ke saath actor ki speed match karein.", mistake: "Bahut zyada tez hilane se frame samajh nahi aata.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><path d="M25 60 Q70 20, 120 46 T160 32" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="120" cy="46" r="10" fill="#10b981"/><polygon points="158,32 146,26 148,40" fill="#f59e0b"/></svg>` },
+      { title: "Low Angle Power Shot", tag: "action", badge: "Action / Power", use: "Punch, fight finisher, villain ya hero ko bada dikhane ke liye.", tip: "Camera ko waist ya knee level se upar tilt karein.", mistake: "Bahut zyada neeche se lene par chhat zyada dikhti hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="24" r="13" fill="#f59e0b"/><path d="M58 76 C58 46, 122 46, 122 76" fill="#374151"/><polygon points="90,82 78,66 102,66" fill="#10b981"/></svg>` },
+      { title: "Eye-Level Shot", tag: "emotional", badge: "Grounded / Real", use: "Normal baat-cheet, emotional scenes aur natural storytelling.", tip: "Camera lens actor ki aankhon ke barabar rakhein.", mistake: "Camera upar ya neeche rakhne se honest feel kam hota hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="34" r="14" fill="#f59e0b" opacity="0.9"/><path d="M62 76 C62 54, 118 54, 118 76" fill="#374151"/><line x1="15" y1="34" x2="165" y2="34" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5"/></svg>` },
+      { title: "High Angle Shot", tag: "emotional", badge: "Lonely / Weak", use: "Character ko akela, udaas ya dar hua dikhane ke liye.", tip: "Actor neeche ya side mein dekhe aur kandhe jhuke rakhe.", mistake: "Confident scene mein use karne se character kamzor lagta hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="50" r="11" fill="#f59e0b"/><path d="M70 78 C70 62, 110 62, 110 78" fill="#374151"/><polygon points="90,8 78,24 102,24" fill="#ef4444"/></svg>` },
+      { title: "Extreme Close-Up (ECU)", tag: "suspense", badge: "Suspense / Clue", use: "Aankhon ka dar, haath ka kaampna ya clue dikhane ke liye.", tip: "Clock tick/heartbeat sound ke saath 1–2 second hold rakhein.", mistake: "Kam light mein noise zyada dikhta hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="36" y="16" width="108" height="54" rx="6" fill="none" stroke="#ef4444" stroke-width="2"/><ellipse cx="90" cy="43" rx="30" ry="14" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="90" cy="43" r="7" fill="#f59e0b"/></svg>` },
+      { title: "Dutch Angle (Tilted)", tag: "suspense", badge: "Shock / Mystery", use: "Suspense, confusion, horror ya achanak twist ke waqt.", tip: "Frame ko sirf 10-20 degree hi tedha karein.", mistake: "Poori video tedhi rakhna ajeeb lagta hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><g transform="rotate(-12 90 43)"><rect x="35" y="10" width="110" height="66" rx="4" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="90" cy="34" r="12" fill="#f59e0b"/><path d="M68 72 C68 52, 112 52, 112 72" fill="#374151"/></g></svg>` },
+      { title: "Whip Pan / Crash Zoom", tag: "comedy", badge: "Comedy / Shock", use: "Ajeeb reaction ya punchline par comic timing badhane ke liye.", tip: "Punchline ke turant baad deadpan face par tez zoom/pan karein.", mistake: "Har dialogue par zoom lagane se asar khatam hota hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><rect x="44" y="16" width="92" height="54" rx="4" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/><line x1="20" y1="43" x2="62" y2="43" stroke="#f59e0b" stroke-width="2.5"/><line x1="118" y1="43" x2="160" y2="43" stroke="#f59e0b" stroke-width="2.5"/><circle cx="90" cy="43" r="12" fill="#f59e0b"/></svg>` },
+      { title: "Slow-Mo Hero Walk", tag: "entry", badge: "Mass Entry", use: "Mass entry aur attitude reveal ke liye.", tip: "60fps/120fps par low angle se shoot karein.", mistake: "Kam light mein 60/120fps dark aati hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="90" cy="24" r="12" fill="#f59e0b"/><path d="M68 74 L82 40 L98 40 L112 74" fill="#374151"/><polygon points="90,82 78,68 102,68" fill="#f59e0b"/></svg>` },
+      { title: "Shot-Reverse-Shot (Dual Role)", tag: "solo", badge: "Solo / 2 Roles", use: "Ek hi actor se 2 roles shoot karne ke liye.", tip: "Role A RIGHT dekhe aur Role B LEFT. 180-degree line mat todein.", mistake: "Dono characters ek side dekhein to confusion hota hai.", svg: `<svg width="180" height="86" viewBox="0 0 180 86"><circle cx="45" cy="40" r="12" fill="#f59e0b"/><circle cx="135" cy="40" r="12" fill="#10b981"/><line x1="60" y1="40" x2="120" y2="40" stroke="#9ca3af" stroke-dasharray="4 3" stroke-width="1.5"/></svg>` }
+    ];
+
     const lightingList = [
-      { title: "Window Side Light (Free Cinematic)", badge: "Zero Budget", setup: "Khidki ko apne 45-degree side mein rakhein. Room ki tubelight band kar dein.", use: "Emotional scenes, grounded dialogue aur solo storytelling ke liye.", mistake: "Khidki ke bilkul saamne baithne se face flat ho jata hai." },
-      { title: "3-Point Lighting (Key + Fill + Back)", badge: "Pro Look", setup: "1 main light (45° side), 1 soft fill/reflector (opposite side), aur 1 back light hair/shoulder par.", use: "YouTube talking head, comedy aur clean indoor reels.", mistake: "Dono side equal brightness rakhne se cinematic shadows khatam ho jate hain." },
-      { title: "Low-Key Thriller Light", badge: "Suspense / Noir", setup: "Room dark rakhein. Sirf ek directional light side se face ke aadhe hisse par.", use: "Crime thriller, murder mystery, horror aur serious confession scenes.", mistake: "Light bilkul neeche rakhna sirf horror mein kaam karta hai." },
-      { title: "Golden Hour / Backlight", badge: "Outdoor", setup: "Subah 6–7:30 ya shaam 4:30–6 baje ke beech shoot karein. Suraj ko subject ke peeche side mein rakhein.", use: "Hero entry, emotional ending, travel reels aur b-roll shots.", mistake: "Dopahar 12 baje ki tez dhoop mein aankhon ke neeche harsh shadows aate hain." }
+      { title: "Window Side Light (Free Cinematic)", badge: "Zero Budget", setup: "Khidki ko 45-degree side mein rakhein. Room ki tubelight band kar dein.", use: "Emotional scenes, grounded dialogue aur solo storytelling.", mistake: "Khidki ke bilkul saamne baithne se face flat ho jata hai." },
+      { title: "3-Point Lighting (Key + Fill + Back)", badge: "Pro Look", setup: "1 main light (45° side), 1 soft fill/reflector (opposite side), aur 1 back light hair/shoulder par.", use: "YouTube talking head, comedy aur clean indoor reels.", mistake: "Dono side equal brightness se shadows khatam ho jate hain." },
+      { title: "Low-Key Thriller Light", badge: "Suspense / Noir", setup: "Room dark rakhein. Sirf ek directional light side se face ke aadhe hisse par.", use: "Crime thriller, mystery, horror aur serious scenes.", mistake: "Light bilkul neeche rakhna sirf horror mein kaam karta hai." },
+      { title: "Golden Hour / Backlight", badge: "Outdoor", setup: "Subah 6–7:30 ya shaam 4:30–6 baje. Suraj ko subject ke peeche side mein rakhein.", use: "Hero entry, emotional ending, travel reels.", mistake: "Dopahar 12 baje ki dhoop mein harsh shadows aate hain." }
     ];
 
     const lensList = [
-      { title: "24mm (Wide Lens)", badge: "Action / Scale", use: "Vlogs, room/location dikhane, mass entry aur energy wale reels ke liye.", tip: "Phone ka 1x camera generally ~24mm–26mm ke aas-paas hota hai.", mistake: "Chehre ke bilkul paas 24mm le jane se face distorted dikhta hai." },
-      { title: "35mm (Storyteller Lens)", badge: "Natural / Cinema", use: "Short films, do logon ke dialogue aur natural eye-view storytelling ke liye.", tip: "Face natural lagta hai aur aas-paas ka environment bhi dikhta hai.", mistake: "Bahut chhote kamre mein tripod piche le jane ki jagah kam pad sakti hai." },
-      { title: "50mm (Classic Portrait)", badge: "Real Feel", use: "Mid shots, solo reels, emotional monologue aur interviews ke liye.", tip: "Natural background blur aur eye-perspective feel milta hai.", mistake: "Handheld mein 24mm ke mukable shake zyada dikhta hai." },
-      { title: "85mm (Telephoto / Drama)", badge: "Cinematic Blur", use: "Strong close-ups, intense emotions aur hero reveal ke liye.", tip: "Phone mein 2x ya 3x zoom (optical lens) se similar look paa sakte hain.", mistake: "Indoor shoot mein kaafi distance chahiye hota hai." }
+      { title: "24mm (Wide Lens)", badge: "Action / Scale", use: "Vlogs, room/location, mass entry aur high-energy reels.", tip: "Phone ka 1x camera generally ~24mm–26mm ke aas-paas hota hai.", mistake: "Chehre ke bilkul paas 24mm se face distorted dikhta hai." },
+      { title: "35mm (Storyteller Lens)", badge: "Natural / Cinema", use: "Short films, do logon ke dialogue aur natural eye-view.", tip: "Face natural lagta hai aur environment bhi dikhta hai.", mistake: "Chhote kamre mein tripod piche le jane ki jagah kam pad sakti hai." },
+      { title: "50mm (Classic Portrait)", badge: "Real Feel", use: "Mid shots, solo reels, emotional monologue.", tip: "Natural background blur aur eye-perspective feel.", mistake: "Handheld mein shake zyada dikhta hai." },
+      { title: "85mm (Telephoto / Drama)", badge: "Cinematic Blur", use: "Strong close-ups, intense emotions aur hero reveal.", tip: "Phone mein 2x ya 3x optical zoom se similar look milta hai.", mistake: "Indoor shoot mein kaafi distance chahiye hota hai." }
     ];
 
     const actingList = [
-      { title: "Suspense / Dar", badge: "Tension", eyes: "Blink karna kam karein aur ek side par dhyan se sunein (jaise kisi aahat ka intezaar ho).", body: "Saans halki aur chhoti lein, kandhe thode upar kheenchein.", voice: "Dialogue bolne se pehle 2 second ki khamoshi. Dheemi aawaz.", avoid: "Zyada eyebrows hilana ya zabardasti chaunkna (over-acting)." },
-      { title: "Comedy (Deadpan / Relatable)", badge: "Timing", eyes: "Situation ajeeb hone par bhi serious aur confused look rakhein.", body: "Punchline ke baad reaction shot mein 1 second freeze ho jayein.", voice: "Timing crisp rakhein — normal baat ki tarah punchline bolein.", avoid: "Khud joke bolte waqt hasne se comic impact kam ho jata hai." },
-      { title: "Emotional / Dard", badge: "Grounded", eyes: "Camera ke bajay halka neeche ya khidki ki taraf dekhein (kuch chhupane ka feel).", body: "Kandhe dheele, posture thoda jhuka hua aur movement slow.", voice: "Cheekhne ke bajay aawaz ko halki bhari aur dheema rakhein.", avoid: "Zabardasti aansu nikalne ya zor se rone ki koshish karna." },
-      { title: "Action / Attitude (Mass)", badge: "Power", eyes: "Steady gaze — palkein bahut kam jhapkein, seedha target par nazar.", body: "Chin halki upar, movement slow aur controlled.", voice: "Chhoti lines, bhari base aur har word par thoda weight.", avoid: "Jaldbazi mein bolna ya baar-baar haath hilana." }
+      { title: "Suspense / Dar", badge: "Tension", eyes: "Blink kam karein aur ek side par dhyan se sunein.", body: "Saans halki aur chhoti lein, kandhe thode upar.", voice: "Dialogue se pehle 2 second silence. Dheemi aawaz.", avoid: "Zyada eyebrows hilana (over-acting)." },
+      { title: "Comedy (Deadpan / Relatable)", badge: "Timing", eyes: "Situation ajeeb hone par bhi serious look rakhein.", body: "Punchline ke baad 1 second freeze ho jayein.", voice: "Normal baat ki tarah crisp punchline bolein.", avoid: "Khud joke bolte waqt hasna." },
+      { title: "Emotional / Dard", badge: "Grounded", eyes: "Halka neeche ya khidki ki taraf dekhein.", body: "Kandhe dheele, posture thoda jhuka hua.", voice: "Aawaz halki bhari aur dheemi rakhein.", avoid: "Zabardasti zor se rone ki koshish karna." },
+      { title: "Action / Attitude (Mass)", badge: "Power", eyes: "Steady gaze — seedha target par nazar.", body: "Chin halki upar, movement slow aur controlled.", voice: "Chhoti lines, bhari base, har word par weight.", avoid: "Jaldbazi mein bolna ya baar-baar haath hilana." }
     ];
 
     const envList = [
-      { title: "Suspense / Thriller Setup", badge: "Dark / Moody", location: "Andhera kamra, patli gali, khali chhat ya khidki jahan parde hil rahe hon.", props: "Ek table lamp, band ghadi, chai ka aadha cup, ya purani diary.", depth: "Cool/dark background + actor par halka warm light. Diwar se 3–4 feet door." },
-      { title: "Emotional / Grounded Setup", badge: "Natural / Real", location: "Khidki ke paas, balcony, shaam ki chhat ya simple saaf kamra.", props: "Asli rozmarra ki cheezein — steel ka glass, purana calendar, ya books.", depth: "Soft natural light aur piche ka background halka blur rakhein." },
-      { title: "Comedy / Relatable Setup", badge: "Bright / Clean", location: "Bright daylight kamra, drawing room, chai ki dukan ya open terrace.", props: "Clean aur colorful background taaki reactions saaf dikhein.", depth: "Har cheez clearly lit honi chahiye — dark shadows comedy maar dete hain." },
-      { title: "Action / Mass Entry Setup", badge: "Scale / Depth", location: "Open ground, bada gate/darwaza, parking area ya khali road.", props: "Hawa, halka dust effect ya piche khadi bike/car ki headlight.", depth: "Leading lines (road, deewar ya corridor) jo actor ki taraf ishara karein." }
+      { title: "Suspense / Thriller Setup", badge: "Dark / Moody", location: "Andhera kamra, patli gali, khali chhat ya khidki.", props: "Table lamp, band ghadi, aadha chai cup, purani diary.", depth: "Cool/dark background + actor par warm light. 3–4 ft door." },
+      { title: "Emotional / Grounded Setup", badge: "Natural / Real", location: "Khidki ke paas, balcony, shaam ki chhat ya simple kamra.", props: "Steel ka glass, purana calendar, books.", depth: "Soft natural light aur halka blurred background." },
+      { title: "Comedy / Relatable Setup", badge: "Bright / Clean", location: "Bright daylight kamra, drawing room, chai ki dukan.", props: "Clean aur colorful background.", depth: "Har cheez clearly lit honi chahiye." },
+      { title: "Action / Mass Entry Setup", badge: "Scale / Depth", location: "Open ground, bada gate, parking area, khali road.", props: "Hawa, halka dust, bike/car headlight.", depth: "Leading lines jo actor ki taraf ishara karein." }
     ];
 
     const hookTemplates = {
       hinglish: {
         action: ["Ek hi thappad mein poora {topic} ka khel khatam ho gaya!", "Hum ladai shuru nahi karte... par {topic} ke baad chhodte bhi nahi.", "Is 5 second ke baad {topic} ki entry ne sabki bolti band kar di."],
-        suspense: ["Us raat {topic} ne ek aisi galti kar di... jiske baad koi wapas nahi aaya.", "Sabko laga ye sirf ek normal {topic} hai, par asli khel camera band hone ke baad shuru hua.", "Agar aap bhi {topic} ko halke mein lete hain, to aakhiri 5 second bilkul miss mat karna."],
+        suspense: ["Us raat {topic} ne ek aisi galti kar di... jiske baad koi wapas nahi aaya.", "Sabko laga ye sirf ek normal {topic} hai, par asli khel camera band hone ke baad shuru hua.", "Agar aap bhi {topic} ko halke mein lete hain, to aakhiri 5 second miss mat karna."],
         comedy: ["Jab baat {topic} ki aati hai, to mere dost ka dimaag airplane mode par chala jata hai.", "Bhai maine sirf {topic} maanga tha, inhone to poora drama hi khada kar diya!", "Har group mein ek aisa banda hota hai jo {topic} ke naam pe sabse pehle gayab hota hai."],
-        emotional: ["Paisa aur {topic} dono mil jate hain... bas woh purana waqt wapas nahi aata.", "Kisi ne sach hi kaha hai, asli parakh bheed mein nahi, {topic} ke waqt hoti hai.", "Us din {topic} ki wajah se samajh aaya ki chup rehna bhi kitna bhari hota hai."],
-        educational: ["90% log {topic} mein ye ek chhoti galti karte hain aur phir result nahi milta.", "Agar main aaj zero se {topic} start karta, to ye 3 cheezein bilkul nahi karta.", "Stop! {topic} karne se pehle sirf 20 second ye sach jaan lo."]
+        emotional: ["Paisa aur {topic} dono mil jate hain... bas woh purana waqt wapas nahi aata.", "Asli parakh bheed mein nahi, {topic} ke waqt hoti hai.", "Us din {topic} ki wajah se samajh aaya ki chup rehna kitna bhari hota hai."],
+        educational: ["90% log {topic} mein ye ek chhoti galti karte hain.", "Agar main aaj zero se {topic} start karta, to ye 3 cheezein bilkul nahi karta.", "Stop! {topic} karne se pehle sirf 20 second ye jaan lo."]
       },
       hindi: {
         action: ["शोर मचाने वालों को नहीं, {topic} को खत्म करने वालों को याद रखा जाता है।", "मैदान में उतरने से पहले {topic} का अंजाम सोच लेना।", "बस एक इशारा हुआ... और {topic} का पूरा खेल पलट गया!"],
         suspense: ["उस रात {topic} के पीछे जो हुआ, उसकी किसी ने कल्पना भी नहीं की थी।", "कहानी यहाँ खत्म नहीं हुई... असली राज़ तो {topic} के अंदर छुपा था।", "अगर आपको लगता है सब सामान्य है, तो {topic} की यह सच्चाई जरूर सुनिए।"],
         comedy: ["दुनिया में सबसे बड़ा दुख ब्रेकअप नहीं, {topic} के वक्त दोस्त का मना करना है।", "हमने तो बस {topic} का पूछा था, और घर में पूरी अदालत लग गई!", "ये {topic} भी अजीब चीज़ है—आते ही सारी होशियारी खत्म कर देता है।"],
-        emotional: ["कुछ बातें {topic} के बाद ही समझ आती हैं, जब समय हाथ से निकल चुका होता है।", "चेहरे पर मुस्कान रखना आसान है, पर {topic} का बोझ अकेले उठाना नहीं।", "आज भी {topic} देखकर एक पुराना चेहरा आँखों के सामने आ जाता है।"],
-        educational: ["{topic} में कामयाब होना है तो आज ही ये तीन आदतें छोड़ दीजिए।", "ज़्यादातर लोग {topic} के चक्कर में अपना सबसे कीमती वक्त बर्बाद कर रहे हैं।", "सिर्फ 30 सेकंड में समझिए कि {topic} का सही तरीका क्या है।"]
+        emotional: ["कुछ बातें {topic} के बाद ही समझ आती हैं।", "चेहरे पर मुस्कान आसान है, पर {topic} का बोझ अकेले उठाना नहीं।", "आज भी {topic} देखकर एक पुराना चेहरा याद आ जाता है।"],
+        educational: ["{topic} में कामयाब होना है तो आज ही ये तीन आदतें छोड़ दीजिए।", "ज़्यादातर लोग {topic} के चक्कर में कीमती वक्त बर्बाद कर रहे हैं।", "सिर्फ 30 सेकंड में समझिए {topic} का सही तरीका।"]
       },
       bhojpuri: {
         action: ["जहाँ {topic} के बात आवेला, उहाँ हमर एगो इशारा काफी रहेला!", "शांति से रहत रहनी... बाकिर {topic} के बाद अब हिसाब बराबर होई।", "एक बेर {topic} शुरू भईल, त पीछे हटे के सवाल ना उठे।"],
-        suspense: ["ओह रात {topic} के बाद जे भईल, उ सुन के पूरा गाँव सन्न रह गईल।", "सबके लागल कि मामला खतम बा... बाकिर असली खेल त {topic} से शुरू भईल रहे।", "आखिरी तक देखब त पता चली कि {topic} के पीछे केकर हाथ रहे।"],
-        comedy: ["अरे भाई, जब {topic} के टाइम आवेला त सबसे पहिले हमरे दोस्त के पेट दुखाला!", "हम त बस {topic} के बारे में पुछनी, ई लोग त महाभारत ही शुरू क देहल!", "बाप रे बाप! {topic} के नाम सुनते ही आदमी के रंग बदल जाला।"],
-        emotional: ["ज़िंदगी में {topic} के कीमत तब बुझाला, जब हाथ में कुछ ना रहेला।", "हँसत चेहरा के पीछे {topic} के केतना दर्द बा, इ सबके ना बुझाला।", "समय बदल जाला बाकिर {topic} के याद कबो ना मिटेला।"],
-        educational: ["रउआ भी {topic} में ई गलती करत बानी त आज से ही सुधार लीं।", "कम मेहनत में {topic} सही से करे के बा त ई बात जरूर ध्यान राखीं।", "खाली 30 सेकंड दीं, {topic} के असली तरीका आज समझ जाइब।"]
+        suspense: ["ओह रात {topic} के बाद जे भईल, पूरा गाँव सन्न रह गईल।", "असली खेल त {topic} से शुरू भईल रहे।", "आखिरी तक देखब त पता चली कि {topic} के पीछे केकर हाथ रहे।"],
+        comedy: ["जब {topic} के टाइम आवेला त सबसे पहिले हमरे दोस्त के पेट दुखाला!", "हम त बस {topic} पुछनी, ई लोग महाभारत ही शुरू क देहल!", "{topic} के नाम सुनते ही आदमी के रंग बदल जाला।"],
+        emotional: ["ज़िंदगी में {topic} के कीमत तब बुझाला जब हाथ में कुछ ना रहेला।", "हँसत चेहरा के पीछे {topic} के केतना दर्द बा, इ सबके ना बुझाला।", "समय बदल जाला बाकिर {topic} के याद कबो ना मिटेला।"],
+        educational: ["रउआ भी {topic} में ई गलती करत बानी त सुधार लीं।", "कम मेहनत में {topic} सही से करे के बा त ध्यान राखीं।", "खाली 30 सेकंड दीं, {topic} के असली तरीका समझ जाइब।"]
       }
     };
 
-    // Smart Script Director Presets
     const aiPresets = {
-      suspense: {
-        label: "Suspense / Thriller",
-        shot: "Wide Establishing → Extreme Close-Up → Dutch Angle",
-        angle: "Low / Dutch Angle + ECU (eyes/hands/phone)",
-        lens: "50mm ya 85mm (shallow depth, dramatic focus)",
-        light: "Low-Key Thriller Light (side se 1 directional lamp/torch, baaki room dark)",
-        env: "Dark/cool room, window shadow, band ghadi ya 1-2 minimal props",
-        acting: "Blink kam, dheemi saans, dialogue se pehle 2 second ka silence",
-        music: "Dark Ambient Drone / Low Bass Riser + SFX (clock tick, heartbeat, door knock)"
-      },
-      action: {
-        label: "Action / Mass",
-        shot: "Low Angle Entry → Handheld Tracking → Slow-Mo Punch",
-        angle: "Low Angle Power Shot + Handheld Tracking",
-        lens: "24mm wide ya 35mm dynamic",
-        light: "High-contrast directional light / Golden Hour backlight",
-        env: "Open ground, corridor, bada gate ya khali road (leading lines)",
-        acting: "Steady gaze, controlled heavy movement, short punchy dialogue",
-        music: "Heavy Bass Percussion / Cinematic Synth Drop + SFX (whoosh, footsteps, impact thud)"
-      },
-      comedy: {
-        label: "Comedy / Relatable",
-        shot: "Wide Shot → Deadpan Close-Up → Whip Pan Reaction",
-        angle: "Eye-Level Wide Shot + Crash Zoom on punchline",
-        lens: "24mm ya 35mm (poori body language dikhane ke liye)",
-        light: "Bright 3-point ya clean natural daylight",
-        env: "Clean, bright room, drawing room, chai ki dukan ya terrace",
-        acting: "Deadpan serious face, crisp punchline pause, hasna bilkul nahi",
-        music: "Light Quirky Plucked Guitar / Tabla Beat + SFX (record scratch, pop, sudden silence)"
-      },
-      emotional: {
-        label: "Emotional / Grounded",
-        shot: "Wide Silence Shot → Eye-Level Mid → Close-Up Reaction",
-        angle: "Eye-Level (honest feel) ya halka High Angle (loneliness)",
-        lens: "50mm classic portrait (natural background blur)",
-        light: "Window Side Light (45° natural soft light)",
-        env: "Simple real ghar ka corner, balcony ya khidki, 3–4 ft diwar se door",
-        acting: "Nazar neeche/side mein, halki dheemi aawaz, over-acting bilkul band",
-        music: "Soft Solo Piano / Acoustic Flute / Minimal Strings + natural room tone"
-      }
+      suspense: { label: "Suspense / Thriller", shot: "Wide Establishing → ECU → Dutch Angle", angle: "Low / Dutch Angle + ECU", lens: "50mm ya 85mm", light: "Low-Key Thriller Light", env: "Dark/cool room, window shadow, minimal props", acting: "Blink kam, dheemi saans, 2 sec silence", music: "Dark Ambient Drone + SFX (clock tick, heartbeat)", fx: "J-Cut / Invisible Mask Wipe (1917 style)" },
+      action: { label: "Action / Mass", shot: "Low Angle Entry → Handheld Tracking → Slow-Mo Punch", angle: "Low Angle Power Shot + Handheld Tracking", lens: "24mm wide ya 35mm", light: "High-contrast directional / Golden Hour backlight", env: "Open ground, corridor, bada gate, khali road", acting: "Steady gaze, controlled heavy movement", music: "Heavy Bass Percussion + SFX (whoosh, impact)", fx: "Speed Ramp / Whip Pan (Wanted, Baby Driver)" },
+      comedy: { label: "Comedy / Relatable", shot: "Wide Shot → Deadpan Close-Up → Whip Pan", angle: "Eye-Level Wide + Crash Zoom", lens: "24mm ya 35mm", light: "Bright 3-point ya clean daylight", env: "Clean bright room, chai ki dukan, terrace", acting: "Deadpan face, crisp pause, hasna bilkul nahi", music: "Light Quirky Guitar/Tabla + SFX (record scratch)", fx: "Crash Zoom / Whip Pan (The Office style)" },
+      emotional: { label: "Emotional / Grounded", shot: "Wide Silence → Eye-Level Mid → Close-Up Reaction", angle: "Eye-Level ya halka High Angle", lens: "50mm classic portrait", light: "Window Side Light (45° soft)", env: "Simple real ghar ka corner, balcony, khidki", acting: "Nazar neeche/side, dheemi aawaz, no over-acting", music: "Soft Solo Piano / Acoustic Flute + room tone", fx: "J-Cut & L-Cut Audio Bridge (Panchayat style)" }
     };
 
     function detectMoodFromText(text) {
       const t = text.toLowerCase();
-      if (/(raat|andhera|dar|darwaza|khoon|raaz|mystery|chup|dastak|kaamp|suspense|thriller|horror|murder|police|spy|gun)/.test(t)) return "suspense";
-      if (/(fight|ladai|punch|entry|hero|villain|gussa|bhag|chase|maar|blast|power|action|mass|bike|bullet|swag)/.test(t)) return "action";
+      if (/(raat|andhera|dar|darwaza|khoon|raaz|mystery|chup|dastak|kaamp|suspense|thriller|horror|murder|police|spy|gun|bhool)/.test(t)) return "suspense";
+      if (/(fight|ladai|punch|entry|hero|villain|gussa|bhag|chase|maar|blast|power|action|mass|bike|bullet|swag|wanted)/.test(t)) return "action";
       if (/(has|hasi|joke|comedy|masti|dost|pagal|drama|funny|bakchodi|chai|baap|mummy|biwi)/.test(t)) return "comedy";
-      if (/(rona|aansu|dard|yaad|maa|papa|akela|udaas|pyar|dhokha|emotional|dil|waqt|ghar|khidki)/.test(t)) return "emotional";
+      if (/(rona|aansu|dard|yaad|maa|papa|akela|udaas|pyar|dhokha|emotional|dil|waqt|ghar|khidki|panchayat)/.test(t)) return "emotional";
       return "suspense";
     }
 
     function detectShotForLine(line, mood, index) {
       const l = line.toLowerCase();
-      if (/(aankh|eye|hath|hand|phone|message|ring|chabi|key|tear|aansu|kaamp|smile|gasp)/.test(l)) return "Extreme Close-Up (ECU) — detail & emotion";
-      if (/(entry|aaya|nikla|khada hai|hero|villain|boss|chal|walk|power)/.test(l)) return "Low Angle / Slow-Mo Entry Shot";
-      if (/(kamra|room|gali|road|shehar|gaon|subah|raat|ghar|terrace|chhat|dukan)/.test(l) && index === 0) return "Wide Establishing Shot — location & mood";
-      if (/(baat|bola|kaha|suna|argument|jawaab|pucha|call)/.test(l)) return "Over-the-Shoulder (OTS) / Eye-Level Mid Shot";
-      if (/(bhag|run|fight|maar|punch|chase|gira|jhapat)/.test(l)) return "Handheld Tracking Shot — raw movement";
-      if (/(shock|achanak|twist|dastak|awaz|palta|freeze)/.test(l)) return mood === "comedy" ? "Crash Zoom / Deadpan Close-Up" : "Dutch Angle (15° tilt) — shock & twist";
-      return index === 0 ? "Wide Establishing Shot" : "Close-Up / Eye-Level Reaction Shot";
+      if (/(aankh|eye|hath|hand|phone|message|ring|chabi|key|tear|aansu|kaamp|smile|gasp)/.test(l)) return "Extreme Close-Up (ECU)";
+      if (/(entry|aaya|nikla|khada hai|hero|villain|boss|chal|walk|power)/.test(l)) return "Low Angle / Slow-Mo Entry";
+      if (/(kamra|room|gali|road|shehar|gaon|subah|raat|ghar|terrace|chhat|dukan)/.test(l) && index === 0) return "Wide Establishing Shot";
+      if (/(baat|bola|kaha|suna|argument|jawaab|pucha|call)/.test(l)) return "Over-the-Shoulder (OTS) / Mid";
+      if (/(bhag|run|fight|maar|punch|chase|gira|jhapat)/.test(l)) return "Handheld Tracking Shot";
+      if (/(shock|achanak|twist|dastak|awaz|palta|freeze)/.test(l)) return mood === "comedy" ? "Crash Zoom / Deadpan CU" : "Dutch Angle (15° tilt)";
+      return index === 0 ? "Wide Establishing Shot" : "Close-Up / Eye-Level Reaction";
+    }
+
+    function detectFxForLine(line, mood) {
+      const l = line.toLowerCase();
+      if (/(achanak|shock|twist|dastak|palta|freeze)/.test(l)) return "Crash Zoom / Snap Zoom (Kill Bill style)";
+      if (/(bhag|run|fight|punch|entry|bike|walk)/.test(l)) return "Speed Ramp + Whip Pan (Wanted / Baby Driver)";
+      if (/(baat|bola|kaha|call|suna)/.test(l)) return "J-Cut / L-Cut Audio Bridge (Panchayat style)";
+      if (/(darwaza|raat|andhera|pole|kamra)/.test(l)) return "Invisible Mask Wipe / Match Cut (1917 style)";
+      return aiPresets[mood].fx;
     }
 
     // Tab switching
@@ -847,10 +922,96 @@
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(btn.dataset.tab).classList.add("active");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       });
     });
 
-    // Render Angles
+    // File Upload Handler
+    const scriptFileInput = document.getElementById("scriptFileInput");
+    const fileStatus = document.getElementById("fileStatus");
+    const aiScriptInput = document.getElementById("aiScriptInput");
+    scriptFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        aiScriptInput.value = event.target.result || "";
+        fileStatus.textContent = `Loaded: ${file.name} — ab "Analyze Script & Generate Scene To-Do" dabayein.`;
+        fileStatus.style.color = "#10b981";
+      };
+      reader.onerror = () => {
+        fileStatus.textContent = "File read nahi ho saki. Kripya .txt file try karein.";
+        fileStatus.style.color = "#ef4444";
+      };
+      reader.readAsText(file);
+    });
+
+    // Render Transitions & FX Tab
+    const fxGrid = document.getElementById("fxGrid");
+    const fxSearchInput = document.getElementById("fxSearchInput");
+    function renderFx() {
+      const q = fxSearchInput.value.toLowerCase().trim();
+      const filtered = fxList.filter(f =>
+        `${f.title} ${f.badge} ${f.ref} ${f.use} ${f.tip} ${f.mistake}`.toLowerCase().includes(q)
+      );
+      fxGrid.innerHTML = filtered.length ? filtered.map(f => `
+        <article class="card">
+          <div class="card-top"><h2>${f.title}</h2><span class="badge pink">${f.badge}</span></div>
+          <div class="info-block music"><strong>World Cinema Reference</strong>${f.ref}</div>
+          <div class="info-block use"><strong>Kab Use Karein</strong>${f.use}</div>
+          <div class="info-block tip"><strong>Shoot Tip</strong>${f.tip}</div>
+          <div class="info-block mistake"><strong>Avoid</strong>${f.mistake}</div>
+          <button class="action-btn" onclick="addShot('FX: ${f.title} (${f.ref})')">+ Add to Shot-List</button>
+        </article>
+      `).join("") : `<p class="empty" style="grid-column:1/-1;">Koi matching transition nahi mila.</p>`;
+    }
+    fxSearchInput.addEventListener("input", renderFx);
+
+    // Render Shot Guide & Screen Frames
+    document.getElementById("shotGuideGrid").innerHTML = shotGuideList.map(s => `
+      <article class="card">
+        <div class="card-top"><h2>${s.title}</h2><span class="badge blue">${s.badge}</span></div>
+        <div class="info-block use"><strong>Kab Use Karein</strong>${s.use}</div>
+        <div class="info-block tip"><strong>Framing Tip</strong>${s.tip}</div>
+        <div class="info-block mistake"><strong>Common Galti</strong>${s.mistake}</div>
+        <button class="action-btn" onclick="addShot('Shot: ${s.title}')">+ Add to Shot-List</button>
+      </article>
+    `).join("");
+
+    document.getElementById("frameGrid").innerHTML = screenFrames.map(f => `
+      <article class="card">
+        <div class="card-top"><h2>${f.title}</h2><span class="badge purple">${f.badge}</span></div>
+        <div class="diagram">${f.svg}</div>
+        <div class="info-block use"><strong>Best For</strong>${f.use}</div>
+        <div class="info-block tip"><strong>Safe Zone Tip</strong>${f.tip}</div>
+        <div class="info-block mistake"><strong>Avoid</strong>${f.mistake}</div>
+        <button class="action-btn" onclick="addShot('Frame: ${f.title}')">+ Add to Shot-List</button>
+      </article>
+    `).join("");
+
+    // Render Movie Ref
+    const movieRefGrid = document.getElementById("movieRefGrid");
+    const movieSearchInput = document.getElementById("movieSearchInput");
+    function renderMovieRefs() {
+      const q = movieSearchInput.value.toLowerCase().trim();
+      const filtered = movieRefs.filter(m =>
+        `${m.title} ${m.badge} ${m.lens} ${m.phone} ${m.angle} ${m.light} ${m.env}`.toLowerCase().includes(q)
+      );
+      movieRefGrid.innerHTML = filtered.length ? filtered.map(m => `
+        <article class="card">
+          <div class="card-top"><h2>${m.title}</h2><span class="badge pink">${m.badge}</span></div>
+          <div class="info-block use"><strong>Reference Lens</strong>${m.lens}</div>
+          <div class="info-block setup"><strong>Phone Zoom Equivalent</strong>${m.phone}</div>
+          <div class="info-block tip"><strong>Camera Angle</strong>${m.angle}</div>
+          <div class="info-block env"><strong>Lighting &amp; Env</strong>${m.light} | ${m.env}</div>
+          <div class="info-block music"><strong>Acting Vibe</strong>${m.acting}</div>
+          <button class="action-btn" onclick="addShot('Movie Ref (${m.title.split('(')[0].trim()}): ${m.badge}')">+ Add to Shot-List</button>
+        </article>
+      `).join("") : `<p class="empty" style="grid-column:1/-1;">Koi matching movie reference nahi mila.</p>`;
+    }
+    movieSearchInput.addEventListener("input", renderMovieRefs);
+
+    // Render Camera Angles
     const grid = document.getElementById("anglesGrid");
     const searchInput = document.getElementById("searchInput");
     let activeFilter = "all";
@@ -858,8 +1019,7 @@
       const q = searchInput.value.toLowerCase().trim();
       const filtered = angles.filter(a => {
         const matchTag = activeFilter === "all" || a.tag === activeFilter;
-        const text = `${a.title} ${a.badge} ${a.use} ${a.tip} ${a.mistake}`.toLowerCase();
-        return matchTag && text.includes(q);
+        return matchTag && `${a.title} ${a.badge} ${a.use} ${a.tip} ${a.mistake}`.toLowerCase().includes(q);
       });
       grid.innerHTML = filtered.length ? filtered.map(a => `
         <article class="card">
@@ -868,7 +1028,7 @@
           <div class="info-block use"><strong>Kab use karein</strong>${a.use}</div>
           <div class="info-block tip"><strong>Actor Direction</strong>${a.tip}</div>
           <div class="info-block mistake"><strong>Common Galti</strong>${a.mistake}</div>
-          <button class="action-btn" onclick="addShot('${a.title}')">+ Add to Shot-List</button>
+          <button class="action-btn" onclick="addShot('Angle: ${a.title}')">+ Add to Shot-List</button>
         </article>
       `).join("") : `<p class="empty" style="grid-column:1/-1;">Koi matching angle nahi mila.</p>`;
     }
@@ -882,7 +1042,7 @@
     });
     searchInput.addEventListener("input", renderAngles);
 
-    // Render Lighting, Lenses, Acting, Environment
+    // Render Lighting, Lens, Acting, Background
     document.getElementById("lightingGrid").innerHTML = lightingList.map(l => `
       <article class="card">
         <div class="card-top"><h2>${l.title}</h2><span class="badge blue">${l.badge}</span></div>
@@ -906,10 +1066,10 @@
     document.getElementById("actingGrid").innerHTML = actingList.map(a => `
       <article class="card">
         <div class="card-top"><h2>${a.title}</h2><span class="badge green">${a.badge}</span></div>
-        <div class="info-block use"><strong>Aankhein (Eye Work)</strong>${a.eyes}</div>
+        <div class="info-block use"><strong>Aankhein</strong>${a.eyes}</div>
         <div class="info-block setup"><strong>Body Language</strong>${a.body}</div>
         <div class="info-block tip"><strong>Voice &amp; Pause</strong>${a.voice}</div>
-        <div class="info-block mistake"><strong>Avoid (Over-Acting)</strong>${a.avoid}</div>
+        <div class="info-block mistake"><strong>Avoid</strong>${a.avoid}</div>
         <button class="action-btn" onclick="addShot('Acting: ${a.title}')">+ Add to Shot-List</button>
       </article>
     `).join("");
@@ -920,7 +1080,7 @@
         <div class="info-block env"><strong>Location</strong>${e.location}</div>
         <div class="info-block use"><strong>Background Props</strong>${e.props}</div>
         <div class="info-block tip"><strong>Color &amp; Depth</strong>${e.depth}</div>
-        <button class="action-btn" onclick="addShot('Env: ${e.title}')">+ Add to Shot-List</button>
+        <button class="action-btn" onclick="addShot('BG: ${e.title}')">+ Add to Shot-List</button>
       </article>
     `).join("");
 
@@ -930,19 +1090,14 @@
       const lang = document.getElementById("hookLang").value;
       const mood = document.getElementById("hookMood").value;
       const topic = document.getElementById("hookTopic").value.trim() || (lang === "hindi" ? "यह फैसला" : lang === "bhojpuri" ? "ई बात" : "is scene");
-      const list = hookTemplates[lang][mood];
-      hooksOutput.innerHTML = list.map(t => {
+      hooksOutput.innerHTML = hookTemplates[lang][mood].map(t => {
         const line = t.replaceAll("{topic}", topic);
         const safeLine = line.replace(/'/g, "\\'");
         return `
           <div class="hook-card">
-            <div>
-              <div class="hook-text">${line}</div>
-              <div class="hook-meta">${lang.toUpperCase()} • ${mood.toUpperCase()}</div>
-            </div>
+            <div><div class="hook-text">${line}</div><div class="hook-meta">${lang.toUpperCase()} • ${mood.toUpperCase()}</div></div>
             <button class="copy-btn" onclick="copyText('${safeLine}', this)">Copy</button>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
     window.copyText = function (text, btn) {
@@ -953,110 +1108,153 @@
     };
     document.getElementById("generateHooksBtn").addEventListener("click", generateHooks);
 
+    // Scene-by-Scene To-Do State
+    let sceneTodos = JSON.parse(localStorage.getItem("creatorSceneTodos") || "[]");
+    const sceneTodoSection = document.getElementById("sceneTodoSection");
+    const sceneBreakdownList = document.getElementById("sceneBreakdownList");
+    const sceneProgressTitle = document.getElementById("sceneProgressTitle");
+    const sceneProgressBar = document.getElementById("sceneProgressBar");
+
+    function renderSceneTodos() {
+      localStorage.setItem("creatorSceneTodos", JSON.stringify(sceneTodos));
+      if (!sceneTodos.length) { sceneTodoSection.style.display = "none"; return; }
+      sceneTodoSection.style.display = "block";
+      const doneCount = sceneTodos.filter(s => s.done).length;
+      const pct = Math.round((doneCount / sceneTodos.length) * 100);
+      sceneProgressTitle.textContent = `Scene-by-Scene To-Do List (${doneCount} / ${sceneTodos.length} Scenes Shot • ${pct}%)`;
+      sceneProgressBar.style.width = `${pct}%`;
+
+      sceneBreakdownList.innerHTML = sceneTodos.map((s, i) => {
+        const safeNote = `Scene ${i + 1}: ${s.shot} | ${s.fx || ""} | ${s.line.slice(0, 32).replace(/'/g, "")}`;
+        return `
+          <div class="scene-card ${s.done ? "scene-done" : ""}">
+            <div class="scene-card-head">
+              <label class="scene-check-label">
+                <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSceneTodo(${i})" />
+                <span>Shot ${i + 1} ${s.done ? "✓ Done" : ""}</span>
+              </label>
+              <span class="badge">${s.moodLabel}</span>
+            </div>
+            <div class="scene-line">${s.line}</div>
+            <div style="font-size:0.85rem;color:#d1d5db;">
+              <strong>Shot / Angle:</strong> ${s.shot} &nbsp;|&nbsp;
+              <strong>Light:</strong> ${s.light} &nbsp;|&nbsp;
+              <strong>Transition / FX:</strong> <span style="color:#f9a8d4;">${s.fx || "Cut"}</span> &nbsp;|&nbsp;
+              <strong>Music/SFX:</strong> ${s.music}
+            </div>
+            <div class="scene-actions">
+              <button class="action-btn primary-outline" style="margin-top:0;" onclick="generateShotFrame(${i})">Generate Storyboard Frame</button>
+              <button class="action-btn" style="margin-top:0;" onclick="addShot('${safeNote}')">+ Add to Quick Shot-List</button>
+            </div>
+            <div class="scene-frame-box" id="sceneFrameBox-${i}"></div>
+          </div>`;
+      }).join("");
+    }
+
+    window.toggleSceneTodo = function (i) { sceneTodos[i].done = !sceneTodos[i].done; renderSceneTodos(); };
+    window.generateShotFrame = function (i) {
+      const s = sceneTodos[i];
+      const box = document.getElementById(`sceneFrameBox-${i}`);
+      box.classList.add("show");
+      box.innerHTML = `<span class="hint">Shot ${i + 1} ka storyboard frame ban raha hai...</span>`;
+      const prompt = `cinematic film still storyboard frame, ${s.shot}, ${s.mood} mood, ${s.line.slice(0, 140)}, realistic Indian cinema lighting, 35mm film grain`;
+      const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=432&nologo=true&seed=${i + 101}`;
+      const img = new Image();
+      img.onload = () => {
+        box.innerHTML = "";
+        box.appendChild(img);
+        const cap = document.createElement("div");
+        cap.className = "hint";
+        cap.style.marginTop = "6px";
+        cap.textContent = "Image par long-press / right-click karke save kar sakte hain.";
+        box.appendChild(cap);
+      };
+      img.onerror = () => { box.innerHTML = `<span class="hint">Free image server abhi busy hai — thodi der baad try karein.</span>`; };
+      img.src = imgUrl;
+    };
+
+    document.getElementById("copyScenesBtn").addEventListener("click", () => {
+      if (!sceneTodos.length) return;
+      const text = sceneTodos.map((s, i) => `${s.done ? "[x]" : "[ ]"} Shot ${i + 1} (${s.moodLabel})\nLine: ${s.line}\nShot/Angle: ${s.shot} | Light: ${s.light} | FX: ${s.fx || "Cut"} | Music: ${s.music}`).join("\n\n");
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyScenesBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = "Copy Full List", 1400);
+    });
+    document.getElementById("resetScenesBtn").addEventListener("click", () => { sceneTodos = []; renderSceneTodos(); });
+
     // AI Script Director Handler
     document.getElementById("aiGenBtn").addEventListener("click", () => {
-      const script = document.getElementById("aiScriptInput").value.trim();
+      const script = aiScriptInput.value.trim();
       let mood = document.getElementById("aiMood").value;
       const shotChoice = document.getElementById("aiShot").value;
-
-      if (!script) {
-        alert("Pehle apna script ya scene likhein / paste karein.");
-        return;
-      }
-
+      if (!script) { alert("Pehle script file upload karein ya paste karein."); return; }
       if (mood === "auto") mood = detectMoodFromText(script);
       const p = aiPresets[mood];
       const chosenShotLabel = shotChoice === "auto" ? p.shot : `${shotChoice.toUpperCase()} + ${p.shot}`;
-
-      // Storyboard Image
-      const shortScene = script.replace(/\s+/g, " ").slice(0, 180);
-      const prompt = `cinematic film still storyboard, ${shotChoice === "auto" ? "cinematic framing" : shotChoice}, ${mood} mood, ${shortScene}, realistic Indian setting, 35mm film grain`;
-      const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=432&nologo=true`;
-
+      const prompt = `cinematic film still storyboard, ${shotChoice === "auto" ? "cinematic framing" : shotChoice}, ${mood} mood, ${script.replace(/\s+/g, " ").slice(0, 180)}, realistic Indian setting`;
       const frame = document.getElementById("aiPreviewFrame");
-      frame.innerHTML = `<span class="hint">Storyboard preview ban raha hai...</span>`;
+      frame.innerHTML = `<span class="hint">Master storyboard preview ban raha hai...</span>`;
       const img = new Image();
       img.onload = () => { frame.innerHTML = ""; frame.appendChild(img); };
-      img.onerror = () => { frame.innerHTML = `<span class="hint">Free image server abhi busy hai — neeche complete Script Breakdown ready hai!</span>`; };
-      img.src = imgUrl;
+      img.onerror = () => { frame.innerHTML = `<span class="hint">Free image server abhi busy hai — neeche Scene-by-Scene To-Do List ready hai!</span>`; };
+      img.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=432&nologo=true`;
 
-      // Overall Guide
       document.getElementById("aiBreakdown").innerHTML = `
         <div class="info-block use" style="margin-top:8px;"><strong>Detected Mood</strong>${p.label}</div>
         <div class="info-block setup" style="margin-top:6px;"><strong>Shots Sequence</strong>${chosenShotLabel}</div>
         <div class="info-block use" style="margin-top:6px;"><strong>Camera Angle &amp; Lens</strong>${p.angle} | ${p.lens}</div>
         <div class="info-block setup" style="margin-top:6px;"><strong>Lighting Setup</strong>${p.light}</div>
-        <div class="info-block env" style="margin-top:6px;"><strong>Background &amp; Environment</strong>${p.env}</div>
-        <div class="info-block tip" style="margin-top:6px;"><strong>Acting &amp; Expression</strong>${p.acting}</div>
-        <div class="info-block music" style="margin-top:6px;"><strong>Music Type &amp; SFX</strong>${p.music}</div>
-        <button class="action-btn" style="width:100%;margin-top:10px;" onclick="addShot('Script Plan (${p.label}): ${p.angle} • ${p.music.split('+')[0].trim()}')">+ Save Overall Plan to Shot-List</button>
+        <div class="info-block env" style="margin-top:6px;"><strong>Background</strong>${p.env}</div>
+        <div class="info-block tip" style="margin-top:6px;"><strong>Acting</strong>${p.acting}</div>
+        <div class="info-block music" style="margin-top:6px;"><strong>Transition / FX</strong>${p.fx}</div>
+        <div class="info-block music" style="margin-top:6px;"><strong>Music &amp; SFX</strong>${p.music}</div>
+        <button class="action-btn" style="width:100%;margin-top:10px;" onclick="addShot('Script Plan (${p.label}): ${p.angle} • ${p.fx}')">+ Save Overall Plan to Shot-List</button>
       `;
 
-      // Line-by-line Scene Breakdown
-      const lines = script
-        .split(/\n+|(?<=[.!?।])\s+/)
-        .map(l => l.trim())
-        .filter(l => l.length > 3)
-        .slice(0, 8);
-
-      const sceneListEl = document.getElementById("sceneBreakdownList");
-      sceneListEl.innerHTML = `<h3>Line-by-Line Shot Breakdown (${lines.length} Beats)</h3>` + lines.map((line, i) => {
+      const lines = script.split(/\n+|(?<=[.!?।])\s+/).map(l => l.trim()).filter(l => l.length > 3).slice(0, 12);
+      sceneTodos = lines.map((line, i) => {
         const lineMood = detectMoodFromText(line) || mood;
         const lp = aiPresets[lineMood];
-        const suggestedShot = detectShotForLine(line, lineMood, i);
-        const safeNote = `Scene ${i + 1}: ${suggestedShot} | ${line.slice(0, 45).replace(/'/g, "")}`;
-        return `
-          <div class="scene-card">
-            <div class="scene-card-head">
-              <strong>Shot ${i + 1}</strong>
-              <span class="badge">${lp.label}</span>
-            </div>
-            <div class="scene-line">${line}</div>
-            <div style="font-size:0.85rem;color:#d1d5db;">
-              <strong>Shot / Angle:</strong> ${suggestedShot} &nbsp;|&nbsp;
-              <strong>Light:</strong> ${lp.light.split("(")[0].trim()} &nbsp;|&nbsp;
-              <strong>Music/SFX:</strong> ${lp.music}
-            </div>
-            <button class="action-btn" style="align-self:flex-start;" onclick="addShot('${safeNote}')">+ Add Shot ${i + 1} to Checklist</button>
-          </div>
-        `;
-      }).join("");
+        return {
+          line,
+          mood: lineMood,
+          moodLabel: lp.label,
+          shot: detectShotForLine(line, lineMood, i),
+          light: lp.light.split("(")[0].trim(),
+          fx: detectFxForLine(line, lineMood),
+          music: lp.music,
+          done: false
+        };
+      });
+      renderSceneTodos();
     });
 
-    // Shot-List Checklist
+    // Quick Shot-List Checklist
     const shotForm = document.getElementById("shotForm");
     const shotInput = document.getElementById("shotInput");
     const shotListEl = document.getElementById("shotList");
     let shots = JSON.parse(localStorage.getItem("creatorShots") || "[]");
-
     function renderShots() {
       localStorage.setItem("creatorShots", JSON.stringify(shots));
       shotListEl.innerHTML = shots.length ? shots.map((s, i) => `
         <li class="shot-item ${s.done ? "done" : ""}">
-          <div class="shot-left" onclick="toggleShot(${i})">
-            <input type="checkbox" ${s.done ? "checked" : ""} />
-            <span>${s.text}</span>
-          </div>
+          <div class="shot-left" onclick="toggleShot(${i})"><input type="checkbox" ${s.done ? "checked" : ""} /><span>${s.text}</span></div>
           <button class="del-btn" onclick="deleteShot(${i})">✕</button>
-        </li>
-      `).join("") : `<p class="empty">Abhi koi shot note add nahi hai.</p>`;
+        </li>`).join("") : `<p class="empty">Abhi koi shot note add nahi hai.</p>`;
     }
-
     window.addShot = function (text) { shots.push({ text, done: false }); renderShots(); };
     window.toggleShot = function (i) { shots[i].done = !shots[i].done; renderShots(); };
     window.deleteShot = function (i) { shots.splice(i, 1); renderShots(); };
-
-    shotForm.addEventListener("submit", e => {
-      e.preventDefault();
-      if (!shotInput.value.trim()) return;
-      addShot(shotInput.value.trim());
-      shotInput.value = "";
-    });
+    shotForm.addEventListener("submit", e => { e.preventDefault(); if (!shotInput.value.trim()) return; addShot(shotInput.value.trim()); shotInput.value = ""; });
     document.getElementById("clearShotsBtn").addEventListener("click", () => { shots = []; renderShots(); });
 
     // Init
+    renderFx();
+    renderMovieRefs();
     renderAngles();
     generateHooks();
+    renderSceneTodos();
     renderShots();
   </script>
 </body>
